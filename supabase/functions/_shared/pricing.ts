@@ -25,7 +25,7 @@ export const STARTER_PRICE = 39;
 export const STARTER_PRICE_ANCHOR = 79;
 
 /** Encore (cairnly.io/encore) has always been priced on its own, no anchor. */
-export const ENCORE_PRICE = 79;
+export const ENCORE_PRICE = 39;
 
 /** Amount in cents for Stripe, which takes no fractional units. */
 export const toCents = (amount: number): number => Math.round(amount * 100);

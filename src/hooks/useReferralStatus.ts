@@ -210,7 +210,7 @@ export function useReferralStatus() {
     staleTime: 5 * 60 * 1000,
   });
 
-  // Encore (€79) includes the CV tools (tailored resume, cover letter) as
+  // Encore (€39) includes the CV tools (tailored resume, cover letter) as
   // standard, no invites needed (Sjoerd, 2026-11-25). Unlimited job search
   // still comes from an invite, like everyone else.
   const encoreQuery = useQuery({

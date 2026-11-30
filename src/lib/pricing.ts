@@ -32,7 +32,7 @@ export const STARTER_PRICE = 39;
 export const STARTER_PRICE_ANCHOR = 79;
 
 /** Encore has always been priced on its own, with no strike-through anchor. */
-export const ENCORE_PRICE = 79;
+export const ENCORE_PRICE = 39;
 
 /** Display pricing for the pro assessment. */
 export const getProPricing = () => ({

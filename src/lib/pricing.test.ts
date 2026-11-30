@@ -88,6 +88,6 @@ describe("the other flavors are untouched by the pro price", () => {
   });
 
   it("keeps encore at its own price", () => {
-    expect(ENCORE_PRICE).toBe(79);
+    expect(ENCORE_PRICE).toBe(39);
   });
 });
