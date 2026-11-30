@@ -10,10 +10,15 @@ import {
   callout,
   bullet,
 } from "../_shared/email-chrome.ts";
+import { withLang } from "../_shared/language.ts";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
 const BASE_URL = "https://cairnly.io";
+
+// Every app link in these emails carries the email's language (?lang=nl/en),
+// so a user opening it on a fresh device sees that language before login.
+const appUrl = (path: string, lang: Lang): string => withLang(`${BASE_URL}${path}`, lang);
 
 // Report-section titles are stored as HTML (e.g. "<h3><strong>Serious Games
 // Product Designer</strong></h3>"). Strip tags + collapse whitespace for use in
@@ -322,12 +327,12 @@ function signupNoStartEmail(firstName: string, lang: Lang): { subject: string; h
         </table>
       `)
     ) +
-    ctaRow(c.cta, `${BASE_URL}/dashboard`) +
+    ctaRow(c.cta, appUrl("/dashboard", lang)) +
     `<tr><td style="padding:0 48px 28px;background-color:#ECE4D2;" class="px-mob">${paragraph(c.footnote, { size: 13, color: '#6B7480', align: 'center', mb: 0 })}</td></tr>`;
 
   return {
     subject: c.subject(firstName),
-    html: renderEmail({ title: c.title, preheader: c.preheader, bodyHtml, footer: 'reminder' }),
+    html: renderEmail({ title: c.title, preheader: c.preheader, bodyHtml, footer: 'reminder', profileHref: appUrl("/profile", lang) }),
   };
 }
 
@@ -381,12 +386,12 @@ function surveyAbandonedEmail(
 </table>` +
       paragraph(c.p2)
     ) +
-    ctaRow(c.cta, `${BASE_URL}/assessment`) +
+    ctaRow(c.cta, appUrl("/assessment", lang)) +
     `<tr><td style="padding:0 48px 28px;background-color:#ECE4D2;" class="px-mob">${paragraph(c.footnote, { size: 13, color: '#6B7480', align: 'center', mb: 0 })}</td></tr>`;
 
   return {
     subject: c.subject(firstName),
-    html: renderEmail({ title: c.title, preheader: c.preheader, bodyHtml, footer: 'reminder' }),
+    html: renderEmail({ title: c.title, preheader: c.preheader, bodyHtml, footer: 'reminder', profileHref: appUrl("/profile", lang) }),
   };
 }
 
@@ -436,12 +441,12 @@ function chatNotCompletedEmail(
       paragraph(isZeroState ? c.p1Zero : c.p1) +
       remainingBlock
     ) +
-    ctaRow(c.cta, `${BASE_URL}/chat`) +
+    ctaRow(c.cta, appUrl("/chat", lang)) +
     `<tr><td style="padding:0 48px 28px;background-color:#ECE4D2;" class="px-mob">${paragraph(c.footnote, { size: 13, color: '#6B7480', align: 'center', mb: 0 })}</td></tr>`;
 
   return {
     subject: c.subject(firstName),
-    html: renderEmail({ title: c.title, preheader: c.preheader, bodyHtml, footer: 'reminder' }),
+    html: renderEmail({ title: c.title, preheader: c.preheader, bodyHtml, footer: 'reminder', profileHref: appUrl("/profile", lang) }),
   };
 }
 
@@ -463,12 +468,12 @@ function reportNotViewedEmail(firstName: string, lang: Lang): { subject: string;
       `) +
       paragraph(c.p2)
     ) +
-    ctaRow(c.cta, `${BASE_URL}/dashboard`) +
+    ctaRow(c.cta, appUrl("/dashboard", lang)) +
     `<tr><td style="padding:0 48px 28px;background-color:#ECE4D2;" class="px-mob">${paragraph(c.footnote, { size: 13, color: '#6B7480', align: 'center', mb: 0 })}</td></tr>`;
 
   return {
     subject: c.subject(firstName),
-    html: renderEmail({ title: c.title, preheader: c.preheader, bodyHtml, footer: 'reminder' }),
+    html: renderEmail({ title: c.title, preheader: c.preheader, bodyHtml, footer: 'reminder', profileHref: appUrl("/profile", lang) }),
   };
 }
 
@@ -490,12 +495,12 @@ function dashboardReadyEmail(firstName: string, lang: Lang): { subject: string; 
       `) +
       paragraph(c.p2)
     ) +
-    ctaRow(c.cta, `${BASE_URL}/dashboard`) +
+    ctaRow(c.cta, appUrl("/dashboard", lang)) +
     `<tr><td style="padding:0 48px 28px;background-color:#ECE4D2;" class="px-mob">${paragraph(c.footnote, { size: 13, color: '#6B7480', align: 'center', mb: 0 })}</td></tr>`;
 
   return {
     subject: c.subject(firstName),
-    html: renderEmail({ title: c.title, preheader: c.preheader, bodyHtml, footer: 'reminder' }),
+    html: renderEmail({ title: c.title, preheader: c.preheader, bodyHtml, footer: 'reminder', profileHref: appUrl("/profile", lang) }),
   };
 }
 
@@ -515,7 +520,7 @@ function unlockNudgeEmail(
   const calloutTitle = isFirst ? c.calloutTitleA : c.calloutTitleB;
   const calloutBody = isFirst ? c.bodyA : c.bodyB;
 
-  const shareHref = `${BASE_URL}/dashboard?share=1`;
+  const shareHref = appUrl("/dashboard?share=1", lang);
   const codeLine = referralCode
     ? `<p style="margin:8px 0 0 0;color:#122E3B;font-size:14.5px;line-height:1.55;font-family:'Inter','Segoe UI',Arial,sans-serif;font-weight:500;">${c.yourCode} <strong style="font-family:'Poppins','Inter',Arial,sans-serif;letter-spacing:1.5px;color:#1F8282;font-weight:700;">${referralCode}</strong></p>`
     : '';
@@ -535,7 +540,7 @@ function unlockNudgeEmail(
 
   return {
     subject: c.subject(role),
-    html: renderEmail({ title: c.title, preheader: c.preheader, bodyHtml, footer: 'reminder' }),
+    html: renderEmail({ title: c.title, preheader: c.preheader, bodyHtml, footer: 'reminder', profileHref: appUrl("/profile", lang) }),
   };
 }
 
@@ -556,16 +561,16 @@ function progressionEmail(
   const role = stripHtml(topRoleRaw) || (lang === "nl" ? "je beste loopbaanmatch" : "your top career match");
   const codeLine = referralCode
     ? `<p style="margin:0;color:#122E3B;font-size:14.5px;line-height:1.55;font-family:'Inter','Segoe UI',Arial,sans-serif;font-weight:500;">${c.yourCode} <strong style="font-family:'Poppins','Inter',Arial,sans-serif;letter-spacing:1.5px;color:#1F8282;font-weight:700;">${referralCode}</strong></p>`
-    : `<p style="margin:0;"><a href="${BASE_URL}/dashboard?share=1" style="color:#1F8282;text-decoration:underline;font-weight:600;">${c.yourCode}</a></p>`;
+    : `<p style="margin:0;"><a href="${appUrl("/dashboard?share=1", lang)}" style="color:#1F8282;text-decoration:underline;font-weight:600;">${c.yourCode}</a></p>`;
 
   if (variant === "refund") {
     const bodyHtml =
       bodyRow(h1(c.h1Refund) + paragraph(c.greeting(firstName)) + paragraph(c.p1Refund) + callout(c.codeLabel, codeLine)) +
-      ctaRow(c.ctaRefund, `${BASE_URL}/dashboard?share=1`) +
+      ctaRow(c.ctaRefund, appUrl("/dashboard?share=1", lang)) +
       `<tr><td style="padding:0 48px 28px;background-color:#ECE4D2;" class="px-mob">${paragraph(c.footnote, { size: 13, color: '#6B7480', align: 'center', mb: 0 })}</td></tr>`;
     return {
       subject: c.subjectRefund,
-      html: renderEmail({ title: c.titleRefund, preheader: c.preheaderRefund, bodyHtml, footer: 'reminder' }),
+      html: renderEmail({ title: c.titleRefund, preheader: c.preheaderRefund, bodyHtml, footer: 'reminder', profileHref: appUrl("/profile", lang) }),
     };
   }
 
@@ -573,11 +578,11 @@ function progressionEmail(
   const nextTool = tools.next ?? "Tailor Cover Letters";
   const bodyHtml =
     bodyRow(h1(c.h1Next(nextTool)) + paragraph(c.greeting(firstName)) + paragraph(c.p1Next(tools.current, nextTool, role)) + callout(c.codeLabel, codeLine)) +
-    ctaRow(c.ctaNext, `${BASE_URL}/dashboard?share=1`) +
+    ctaRow(c.ctaNext, appUrl("/dashboard?share=1", lang)) +
     `<tr><td style="padding:0 48px 28px;background-color:#ECE4D2;" class="px-mob">${paragraph(c.footnote, { size: 13, color: '#6B7480', align: 'center', mb: 0 })}</td></tr>`;
   return {
     subject: c.subjectNext(nextTool),
-    html: renderEmail({ title: c.titleNext, preheader: c.preheaderNext, bodyHtml, footer: 'reminder' }),
+    html: renderEmail({ title: c.titleNext, preheader: c.preheaderNext, bodyHtml, footer: 'reminder', profileHref: appUrl("/profile", lang) }),
   };
 }
 

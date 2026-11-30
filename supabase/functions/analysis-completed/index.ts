@@ -2,7 +2,7 @@ import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { Resend } from "https://esm.sh/resend@2.0.0";
 import { verifySharedSecret, errorResponse } from "../_shared/cors.ts";
-import { resolveLang } from "../_shared/language.ts";
+import { resolveLang, withLang } from "../_shared/language.ts";
 import {
   renderEmail,
   bodyRow,
@@ -120,11 +120,12 @@ serve(async (req) => {
     }
 
     const resend = new Resend(resendApiKey);
-    const chatUrl = `https://cairnly.io/chat`;
-
     const firstName = profile.first_name || 'there';
     const lang: 'en' | 'nl' =
       (profile as { preferred_language?: string }).preferred_language === 'nl' ? 'nl' : 'en';
+    // Carry the email's language in the link so /chat (and the login page a
+    // fresh device lands on first) opens in that language before login.
+    const chatUrl = withLang('https://cairnly.io/chat', lang);
 
     // English is the source. Dutch follows the glossary tone (casual je-form,
     // no em-dashes, brand terms in English). See LOCALIZATION_PLAYBOOK.md.

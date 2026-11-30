@@ -4,6 +4,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 import { getCorsHeaders, handleCorsPreFlight, errorResponse } from "../_shared/cors.ts";
 import { PRO_PRICE } from "../_shared/pricing.ts";
+import { withLang } from "../_shared/language.ts";
 import {
   renderEmail,
   bodyRow,
@@ -54,7 +55,7 @@ const ACCESS_CODE_COPY = {
     keepSafe:
       '<strong style="color:#122E3B;font-weight:700;">Keep this access code safe.</strong> It\'s your backup, use it to log back in any time and pick up your assessment.',
     backToDashboard:
-      'Need to get back to your assessment? Head to your <a href="https://cairnly.io/dashboard" style="color:#1F8282;text-decoration:underline;font-weight:600;">dashboard</a>, you can start a new assessment or continue an existing one from there.',
+      'Need to get back to your assessment? Head to your <a href="https://cairnly.io/dashboard?lang=en" style="color:#1F8282;text-decoration:underline;font-weight:600;">dashboard</a>, you can start a new assessment or continue an existing one from there.',
     fineprint:
       "Your access code is valid for one year from today. If you have any questions, please contact our support team.",
   },
@@ -67,7 +68,7 @@ const ACCESS_CODE_COPY = {
     keepSafe:
       '<strong style="color:#122E3B;font-weight:700;">Bewaar deze toegangscode goed.</strong> Het is je back-up: gebruik hem om op elk moment weer in te loggen en verder te gaan met je assessment.',
     backToDashboard:
-      'Wil je terug naar je assessment? Ga naar je <a href="https://cairnly.io/dashboard" style="color:#1F8282;text-decoration:underline;font-weight:600;">dashboard</a>, daar kun je een nieuw assessment starten of verdergaan met een bestaand assessment.',
+      'Wil je terug naar je assessment? Ga naar je <a href="https://cairnly.io/dashboard?lang=nl" style="color:#1F8282;text-decoration:underline;font-weight:600;">dashboard</a>, daar kun je een nieuw assessment starten of verdergaan met een bestaand assessment.',
     fineprint:
       "Je toegangscode is vanaf vandaag een jaar geldig. Heb je vragen? Neem dan contact op met ons supportteam.",
   },
@@ -90,7 +91,7 @@ const ACCESS_CODE_COPY_ENCORE = {
     keepSafe:
       '<strong style="color:#122E3B;font-weight:700;">Bewaar deze toegangscode goed.</strong> Hiermee kunt u altijd opnieuw inloggen en verdergaan.',
     backToDashboard:
-      'Wilt u later verder? Ga naar uw <a href="https://cairnly.io/dashboard" style="color:#1F8282;text-decoration:underline;font-weight:600;">dashboard</a>. Daar vindt u uw vragenlijst en later uw rapport.',
+      'Wilt u later verder? Ga naar uw <a href="https://cairnly.io/dashboard?lang=nl&flavor=encore" style="color:#1F8282;text-decoration:underline;font-weight:600;">dashboard</a>. Daar vindt u uw vragenlijst en later uw rapport.',
     fineprint:
       "Uw toegangscode is vanaf vandaag een jaar geldig. Heeft u vragen? Mail ons gerust via info@cairnly.io.",
   },
@@ -420,8 +421,8 @@ async function sendReferralUnlockEmail(args: {
   const inviteeName = inviteeFirstName?.trim() || t.inviteeFallback;
   const subject = t.subject(tier.toolLabel);
   const codeBlock = referrerCode
-    ? `<p style="margin:0;color:#122E3B;font-size:14.5px;line-height:1.55;font-family:'Inter','Segoe UI',Arial,sans-serif;font-weight:500;">${t.yourCode} <strong style="font-family:'Poppins','Inter',Arial,sans-serif;letter-spacing:1.5px;color:#1F8282;font-weight:700;">${escapeHtml(referrerCode)}</strong> &nbsp;·&nbsp; <a href="https://cairnly.io/dashboard?share=1" style="color:#1F8282;text-decoration:underline;font-weight:600;">${t.shareAgain}</a></p>`
-    : `<p style="margin:0;color:#122E3B;font-size:14.5px;line-height:1.55;font-family:'Inter','Segoe UI',Arial,sans-serif;font-weight:500;"><a href="https://cairnly.io/dashboard?share=1" style="color:#1F8282;text-decoration:underline;font-weight:600;">${t.shareAgainOnly}</a></p>`;
+    ? `<p style="margin:0;color:#122E3B;font-size:14.5px;line-height:1.55;font-family:'Inter','Segoe UI',Arial,sans-serif;font-weight:500;">${t.yourCode} <strong style="font-family:'Poppins','Inter',Arial,sans-serif;letter-spacing:1.5px;color:#1F8282;font-weight:700;">${escapeHtml(referrerCode)}</strong> &nbsp;·&nbsp; <a href="${withLang("https://cairnly.io/dashboard?share=1", lang)}" style="color:#1F8282;text-decoration:underline;font-weight:600;">${t.shareAgain}</a></p>`
+    : `<p style="margin:0;color:#122E3B;font-size:14.5px;line-height:1.55;font-family:'Inter','Segoe UI',Arial,sans-serif;font-weight:500;"><a href="${withLang("https://cairnly.io/dashboard?share=1", lang)}" style="color:#1F8282;text-decoration:underline;font-weight:600;">${t.shareAgainOnly}</a></p>`;
 
   const nextLine = tier.next
     ? paragraph(t.next(escapeHtml(tier.next.toolLabel)))
@@ -436,7 +437,7 @@ async function sendReferralUnlockEmail(args: {
         paragraph(t.incentive) +
         callout(t.codeLabel, codeBlock),
     ) +
-    ctaRow(tier.cta.label[lang], tier.cta.href) +
+    ctaRow(tier.cta.label[lang], withLang(tier.cta.href, lang)) +
     `<tr><td style="padding:0 48px 24px;background-color:#ECE4D2;" class="px-mob">${fineprint(t.fineprint)}</td></tr>`;
 
   const html = renderEmail({

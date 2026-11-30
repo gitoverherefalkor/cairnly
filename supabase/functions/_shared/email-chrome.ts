@@ -126,11 +126,13 @@ const FOOTER_GENERIC = `<tr><td style="padding:0 48px 36px;background-color:#ECE
   </table>
 </td></tr>`;
 
-const FOOTER_REMINDER = `<tr><td style="padding:0 48px 36px;background-color:#ECE4D2;font-family:'Inter','Segoe UI',Arial,sans-serif;" class="px-mob">
+// profileHref: pass a lang-stamped link (see withLang in language.ts) so the
+// settings page opens in the email's language on a fresh device.
+const FOOTER_REMINDER = (profileHref = "https://cairnly.io/profile") => `<tr><td style="padding:0 48px 36px;background-color:#ECE4D2;font-family:'Inter','Segoe UI',Arial,sans-serif;" class="px-mob">
   <div style="height:1px;line-height:1px;font-size:0;background-color:#C9B690;margin:8px 0 22px;">&nbsp;</div>
   <p style="margin:0 0 10px;color:#6B7480;font-size:12px;line-height:1.6;">
     You're receiving this because you have a Cairnly account.<br>
-    To stop these reminders, visit <a href="https://cairnly.io/profile" style="color:#1F8282;text-decoration:underline;">your Profile Settings</a>.
+    To stop these reminders, visit <a href="${profileHref}" style="color:#1F8282;text-decoration:underline;">your Profile Settings</a>.
   </p>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;">
     <tr>
@@ -156,10 +158,12 @@ export function renderEmail(args: {
   bodyHtml: string;
   width?: number; // default 600; support email uses 640
   footer?: "generic" | "reminder";
+  /** Reminder footer only: URL for the "Profile Settings" link. */
+  profileHref?: string;
 }): string {
   const { title, preheader, bodyHtml } = args;
   const width = args.width ?? 600;
-  const footer = (args.footer ?? "generic") === "reminder" ? FOOTER_REMINDER : FOOTER_GENERIC;
+  const footer = (args.footer ?? "generic") === "reminder" ? FOOTER_REMINDER(args.profileHref) : FOOTER_GENERIC;
 
   return `${SHARED_HEAD(title, preheader)}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#213F4F;">

@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 import { getCorsHeaders, handleCorsPreFlight, errorResponse } from "../_shared/cors.ts";
+import { withLang } from "../_shared/language.ts";
 import {
   renderEmail,
   bodyRow,
@@ -176,6 +177,12 @@ serve(async (req) => {
 
     const firstName = user.user_metadata?.first_name || user.raw_user_meta_data?.first_name || "there";
 
+    // Language the email is written in; also stamped on the link (?lang=) so
+    // /auth/confirm, /reset-password and /auth open in that language on a
+    // fresh device, before any login. Picked from the user's saved
+    // preference (set at signup). Default 'en'.
+    const lang = pickLang(user);
+
     // Build confirmation URL - handle different possible token formats
     let confirmationUrl;
     const emailActionType = emailData?.email_action_type || 'signup';
@@ -192,16 +199,14 @@ serve(async (req) => {
         baseUrl = "https://cairnly.io";
       }
 
-      confirmationUrl = `${baseUrl}/auth/confirm?token=${emailData.token_hash}&type=${emailActionType}&redirect_to=${encodeURIComponent(redirectTo)}`;
+      confirmationUrl = `${baseUrl}/auth/confirm?token=${emailData.token_hash}&type=${emailActionType}&redirect_to=${encodeURIComponent(redirectTo)}&lang=${lang}`;
     } else {
-      confirmationUrl = "https://cairnly.io/auth";
+      confirmationUrl = withLang("https://cairnly.io/auth", lang);
     }
 
     // Check if this is a password reset email
     const isPasswordReset = emailActionType === 'recovery';
 
-    // Pick language from the user's saved preference (set at signup). Default 'en'.
-    const lang = pickLang(user);
 
     const html = isPasswordReset
       ? renderEmail({

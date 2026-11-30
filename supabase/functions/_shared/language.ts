@@ -22,3 +22,24 @@ export const resolveLang = (v: unknown): Lang => {
     .toLowerCase();
   return (SUPPORTED as readonly string[]).includes(c) ? (c as Lang) : 'en';
 };
+
+/**
+ * Stamp the recipient's language onto a link we send by email (or hand to
+ * Supabase as an auth redirect), e.g.
+ *   withLang('https://cairnly.io/dashboard?share=1', 'nl')
+ *   → 'https://cairnly.io/dashboard?share=1&lang=nl'
+ * The frontend's i18n reads ?lang first (src/i18n.ts), so a Dutch user opening
+ * the mail on a fresh phone sees Dutch before logging in. Existing query params
+ * (share, flavor, …) and a #hash are kept; an existing lang is replaced. Pass the
+ * same language the email itself is rendered in. Unparseable input is returned
+ * unchanged rather than throwing inside an email send.
+ */
+export const withLang = (url: string, lang: unknown): string => {
+  try {
+    const u = new URL(url);
+    u.searchParams.set('lang', resolveLang(lang));
+    return u.toString();
+  } catch {
+    return url;
+  }
+};
