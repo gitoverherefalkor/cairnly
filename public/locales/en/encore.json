@@ -3,6 +3,13 @@
     "title": "Cairnly Encore: what comes after your main career?",
     "description": "Stopping work soon, or just stopped? Cairnly Encore turns your experience into concrete next directions: board roles, advisory work, mentoring or volunteering."
   },
+  "nav": {
+    "howItWorks": "How it works",
+    "whatYouGet": "What you get",
+    "sampleReport": "Sample report",
+    "pricing": "Pricing",
+    "faq": "FAQ"
+  },
   "hero": {
     "eyebrow": "Cairnly Encore",
     "titleA": "You finished the career.",

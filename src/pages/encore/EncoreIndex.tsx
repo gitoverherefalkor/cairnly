@@ -1,7 +1,8 @@
 import React from 'react';
 import '../../components/landing/landing.css';
 import Seo from '@/components/Seo';
-import LandingNav from '@/components/landing/LandingNav';
+import LandingNav, { type SectionLink } from '@/components/landing/LandingNav';
+import { useEncoreGetStarted } from '@/components/encore/useEncoreGetStarted';
 import LandingFooter from '@/components/landing/LandingFooter';
 import EncoreHero from '@/components/encore/EncoreHero';
 import IdentitySection from '@/components/encore/IdentitySection';
@@ -25,7 +26,17 @@ import { useTranslation } from 'react-i18next';
 /** Sections the cairn counts: five stones, then the capstone on pricing. */
 const ENCORE_RAIL_SECTIONS = ['identity', 'facts', 'how-it-works', 'what-you-get', 'report-preview', 'pricing'];
 
+/** Top-nav links: in-page anchors only, so the menu never leaves Encore. */
+const ENCORE_NAV_LINKS: SectionLink[] = [
+  { labelKey: 'encore:nav.howItWorks', hash: '#how-it-works' },
+  { labelKey: 'encore:nav.whatYouGet', hash: '#what-you-get' },
+  { labelKey: 'encore:nav.sampleReport', hash: '#report-preview' },
+  { labelKey: 'encore:nav.pricing', hash: '#pricing' },
+  { labelKey: 'encore:nav.faq', hash: '#faq' },
+];
+
 const EncoreIndex: React.FC = () => {
+  const getStarted = useEncoreGetStarted();
   // Visitors who start here get Encore's formal Dutch ("u") on signup too.
   useFormalDutch(true);
   const { t, i18n } = useTranslation('encore');
@@ -48,7 +59,7 @@ const EncoreIndex: React.FC = () => {
           { hreflang: 'x-default', path: '/encore' },
         ]}
       />
-      <LandingNav variant="page" />
+      <LandingNav variant="page" links={ENCORE_NAV_LINKS} onGetStarted={getStarted} />
       {/* Scroll-built cairn, wide screens only (see CairnRail). */}
       <CairnRail sectionIds={ENCORE_RAIL_SECTIONS} />
       <main>

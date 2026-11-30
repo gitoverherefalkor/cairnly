@@ -3,6 +3,13 @@
     "title": "Wat te doen na uw pensioen? | Cairnly Encore",
     "description": "Binnenkort gestopt met werken, en dan? Cairnly Encore vertaalt uw ervaring naar concrete richtingen: toezicht, advies, mentorschap of vrijwilligerswerk."
   },
+  "nav": {
+    "howItWorks": "Hoe het werkt",
+    "whatYouGet": "Wat u krijgt",
+    "sampleReport": "Voorbeeldrapport",
+    "pricing": "Prijs",
+    "faq": "Veelgestelde vragen"
+  },
   "hero": {
     "eyebrow": "Cairnly Encore",
     "titleA": "Klaar met werken.",

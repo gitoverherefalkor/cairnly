@@ -11,9 +11,14 @@ interface LandingNavProps {
   /** 'home' enables in-page smooth-scroll for section anchors. 'page' links
    *  back to the homepage with a hash. */
   variant?: 'home' | 'page';
+  /** Replaces the default homepage links. Used by single-product pages
+   *  (Encore) so the menu scrolls within the page instead of leaving it. */
+  links?: SectionLink[];
+  /** Replaces the default "Get started" action (default targets the Pro flow). */
+  onGetStarted?: () => void;
 }
 
-interface SectionLink {
+export interface SectionLink {
   labelKey: string;
   hash: string;
   route?: boolean;
@@ -34,7 +39,10 @@ const SECTION_LINKS: SectionLink[] = [
   { labelKey: 'nav.employers', hash: '/employers', route: true },
 ];
 
-const LandingNav: React.FC<LandingNavProps> = ({ variant = 'home' }) => {
+const LandingNav: React.FC<LandingNavProps> = ({ variant = 'home', links, onGetStarted }) => {
+  const sectionLinks = links ?? SECTION_LINKS;
+  // Custom links are in-page anchors on the current page: scroll in place.
+  const scrollInPage = variant === 'home' || !!links;
   const navigate = useNavigate();
   const { user } = useAuth();
   const { t } = useTranslation('common');
@@ -59,7 +67,8 @@ const LandingNav: React.FC<LandingNavProps> = ({ variant = 'home' }) => {
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
-  const getStartedAction = useGetStarted();
+  const defaultGetStarted = useGetStarted();
+  const getStartedAction = onGetStarted ?? defaultGetStarted;
   const getStarted = () => {
     setMenuOpen(false);
     getStartedAction();
@@ -72,7 +81,7 @@ const LandingNav: React.FC<LandingNavProps> = ({ variant = 'home' }) => {
       navigate(link.hash);
       return;
     }
-    if (variant === 'home') {
+    if (scrollInPage) {
       e.preventDefault();
       const target = document.querySelector(link.hash);
       // The mobile drawer locks body scroll (overflow: hidden); scrolling in
@@ -85,7 +94,7 @@ const LandingNav: React.FC<LandingNavProps> = ({ variant = 'home' }) => {
   };
 
   const hrefFor = (link: SectionLink) =>
-    link.route ? link.hash : variant === 'home' ? link.hash : `/${link.hash}`;
+    link.route ? link.hash : scrollInPage ? link.hash : `/${link.hash}`;
 
   return (
     <>
@@ -137,7 +146,7 @@ const LandingNav: React.FC<LandingNavProps> = ({ variant = 'home' }) => {
               it (2026-10-06) the row no longer fits a tablet, so tablets get
               the drawer. Tighter tracking until xl keeps it on one line. */}
           <div className="hidden lg:flex items-center gap-5 xl:gap-8">
-            {SECTION_LINKS.map((link) => (
+            {sectionLinks.map((link) => (
               <a
                 key={link.labelKey}
                 href={hrefFor(link)}
@@ -194,7 +203,7 @@ const LandingNav: React.FC<LandingNavProps> = ({ variant = 'home' }) => {
             </button>
           </div>
           <nav className="flex flex-col gap-7">
-            {SECTION_LINKS.map((link) => (
+            {sectionLinks.map((link) => (
               <a
                 key={link.labelKey}
                 href={hrefFor(link)}
