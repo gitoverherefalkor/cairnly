@@ -21,7 +21,9 @@ looking for their next job bring traffic, but the switchers are where the value 
 |---|---|
 | Brand | **Separate brand for now.** No Cairnly branding on the site. A "by Cairnly" tie-in may come later. |
 | Code | **Own repo** (`buitenbanen`), separate from `cairnly`. |
-| Database | **Recommended: its own Supabase project** (not yet confirmed by Sjoerd). Reason: two repos pushing migrations to one Supabase project gives two conflicting migration histories. Sharing data with Cairnly later goes through an API or a sync, not a shared database. |
+| Database | **Its own Supabase project: `ofawgdguugltjpmjqzbj`** (`https://ofawgdguugltjpmjqzbj.supabase.co`), confirmed 2026-11-30. Reason: two repos pushing migrations to one Supabase project gives two conflicting migration histories. Sharing data with Cairnly later goes through an API or a sync, not a shared database. ⚠️ On 2026-11-30 neither Supabase connector could see this project yet (the main one only lists Cairnly and outside/input; the other is tied to `pdhfverkqrepkjngknpt`). Sjoerd has to give the Supabase connector access to this project's organization before Claude can run migrations on it. |
+| Framework | **Astro** (decided 2026-11-30), with Cairnly's look carried over: Astro renders React components as interactive "islands", so Cairnly's Tailwind config and shadcn/ui components (`tailwind.config.ts`, `src/components/ui/`) can be copied in as they are. Pages are static or server-rendered for SEO. If the site later needs much more app behaviour (accounts, payments, dashboards), Astro can do server routes and auth too, and because the components are React a move to Next.js stays possible. |
+| Language | **Dutch only for now.** An English version may come later on its own domain (idea: outsidejobs.careers, not registered). So build translation-ready from day one: every text field in the database has an `_nl` column and an empty `_en` column, interface strings live in one file per language instead of hard-coded in pages, and URLs/slugs are per language. Do not build the English site yet. |
 | n8n | Same n8n instance as Cairnly (`falkoratlas.app.n8n.cloud`). New workflows are prefixed `BB -`, created **inactive**, and Sjoerd publishes them. Never touch Cairnly's workflows from this project. |
 | Hosting | New Vercel project, deployed from the `buitenbanen` repo's `main`. |
 
@@ -66,6 +68,14 @@ The report groups become site sections:
    (max 3 tasks) and their AI-impact labels mix three different label eras. Buitenbanen
    builds its own catalogue: one row per profession, Dutch first.
 
+## Why not clone Cairnly's code?
+
+Cairnly is a Vite + React single-page app: the browser builds every page, which Google
+and LLMs read badly (Cairnly needs workarounds for that). Buitenbanen is mostly a content
+site with thousands of pages that must be readable without running JavaScript. So: copy
+Cairnly's **look and building blocks** (Tailwind, shadcn/ui, Supabase client patterns),
+not its app skeleton (router, auth flow, report and chat code).
+
 ## What to look at in the Cairnly repo (read-only reference)
 
 | What | Where in `cairnly` | Use it for |
@@ -74,6 +84,7 @@ The report groups become site sections:
 | Outside-the-box prompt | `n8n_wfs_cairnly/WF3 - scoring careers NL_EN.json`, node "Set Outside Box Prompt" | The outside-the-box series |
 | Career field list | `src/integrations/supabase/types.ts`, table `enriched_jobs` | Starting point for the catalogue schema (then add the outdoor fields) |
 | AI-impact level definitions | `docs/ai-impact-pill-proposal-2026-10-15.md`, `docs/jev-cairnly-ontwerp-2026-09-23.md` | One consistent AI-impact scale |
+| Look and UI components | `tailwind.config.ts`, `src/components/ui/`, `components.json` | Copy into Astro as React islands; restyle colours later when the brand comes |
 | SEO runbook | `docs/SEO_GROWTH_PLAYBOOK.md` and `.claude/commands/seo.md` | Built to be copied: copy both into the new repo as the playbook says |
 | Supabase grant rule | `CLAUDE.md`, "Supabase Data API grants" | Every migration that creates a table grants access in the same file |
 | Later upsell building blocks | WF0 (resume extract), WF9 (custom resume), WFX (cover letter) in `n8n_wfs_cairnly/` | Phase 4 only. Not before. |
@@ -114,7 +125,6 @@ Claude Doc in the sidecar, in the order a visitor sees it, with real example val
 
 ## Open questions for Sjoerd
 
-- Own Supabase project for buitenbanen: yes? (recommended above)
-- Astro or Next.js? (Astro is simpler for a content site. Next.js is the safer choice
-  if the site gets accounts and paid features.)
-- Netherlands only, or Flanders too?
+- (Answered 2026-11-30: own Supabase project, Astro, Netherlands only.)
+- Supabase connector access to project `ofawgdguugltjpmjqzbj`: needed before phase 1 can
+  create tables.
