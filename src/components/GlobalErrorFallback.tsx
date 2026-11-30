@@ -1,4 +1,4 @@
-// Shown when the top-level Sentry ErrorBoundary catches an unhandled
+// Shown when the top-level AppErrorBoundary catches an unhandled
 // render error. Goal: tell the user something useful, not a white screen,
 // and give them an obvious recovery action.
 //
@@ -20,7 +20,7 @@ export function GlobalErrorFallback({ resetError }: GlobalErrorFallbackProps) {
           {tr('title', 'Something went wrong')}
         </h1>
         <p className="text-gray-600 mb-6">
-          {tr('notified', "We've been notified and will look into it. You can try reloading, or come back in a few minutes.")}
+          {tr('refreshHint', 'Please refresh the page to continue.')}
         </p>
         <div className="flex gap-3 justify-center">
           <button

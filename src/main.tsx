@@ -4,10 +4,7 @@ import { i18nReady } from './i18n'
 import { waitForTranslations } from './lib/waitForTranslations'
 import App from './App.tsx'
 import './index.css'
-import { initSentry, Sentry } from './lib/sentry'
-import { GlobalErrorFallback } from './components/GlobalErrorFallback'
-
-initSentry();
+import { AppErrorBoundary } from './components/AppErrorBoundary'
 
 // Remove the crawler-facing static SEO tags injected at build time by
 // scripts/inject-meta.mjs. They exist so non-JS scrapers (LinkedIn, Slack,
@@ -22,11 +19,9 @@ document.querySelectorAll('[data-static-seo]').forEach((el) => el.remove());
 // the cap we render anyway, and react-i18next re-renders when the JSON lands.
 const I18N_WAIT_CAP_MS = 4000;
 waitForTranslations(i18nReady, I18N_WAIT_CAP_MS).then(() => createRoot(document.getElementById("root")!).render(
-  <Sentry.ErrorBoundary
-    fallback={({ resetError }) => <GlobalErrorFallback resetError={resetError} />}
-  >
+  <AppErrorBoundary>
     <HelmetProvider>
       <App />
     </HelmetProvider>
-  </Sentry.ErrorBoundary>
+  </AppErrorBoundary>
 ));
