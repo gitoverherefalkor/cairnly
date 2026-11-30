@@ -46,7 +46,7 @@ serve(async (req) => {
     // contract, docs/LANGUAGE_CONTRACT_PLAN.md).
     const { data: report, error: reportError } = await supabase
       .from('reports')
-      .select('id, user_id, title')
+      .select('id, user_id, title, payload')
       .eq('id', reportId)
       .single();
 
@@ -108,6 +108,20 @@ serve(async (req) => {
     if (updateError) {
       console.error('Failed to update report status:', updateError);
       return errorResponse('Failed to update report status', 500, serverHeaders);
+    }
+
+    // Admin rerun of an existing report (e.g. regenerating a tester's report
+    // after a prompt fix): an operator sets reports.payload.suppress_ready_email
+    // = true before the rerun so the user is not emailed about it. The flag is
+    // left in place (both the WF4P call and the status trigger reach this
+    // function) and cleared by hand once the rerun is done.
+    const suppressEmail =
+      (report as { payload?: { suppress_ready_email?: unknown } }).payload?.suppress_ready_email === true;
+    if (suppressEmail) {
+      console.log(`[analysis-completed] ready email suppressed for ${reportId} (admin rerun)`);
+      return new Response(JSON.stringify({ success: true, email_skipped: true, reason: 'suppressed' }), {
+        headers: serverHeaders,
+      });
     }
 
     // Send report-ready email via Resend
