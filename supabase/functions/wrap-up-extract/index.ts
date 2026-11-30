@@ -42,7 +42,7 @@ const SYSTEM_PROMPT = `You distill a career-coaching chat conversation into a ti
 Your job: surface the specific tactical advice and concrete strategies the formal report would otherwise lose. NOT high-level themes. NOT polite summaries. Specific recipes the coach proposed.
 
 Rules:
-- Return 0-9 bullets. NO floor. If there were only two genuine moments worth preserving, return two. If there were none, return a single line: "_(No substantive discussion to highlight beyond the report sections themselves.)_". Padding the list to look thorough is worse than honesty.
+- Return 0-9 bullets. NO floor. If there were only two genuine moments worth preserving, return two. If there were none, return exactly the single word NONE. Padding the list to look thorough is worse than honesty.
 - Each bullet starts with a bold lead phrase, then a clarifying sentence. Markdown format: "- **Lead phrase.** Clarifying sentence."
 - Lead phrases name the specific recipe or strategy, not the topic. Examples:
   - GOOD: "Substack-and-corporate-IP hybrid for the writing pivot." (names the actual approach)
@@ -54,7 +54,7 @@ Rules:
 - Skip small talk, navigation messages ("ready to continue?"), and content that just restates the report.
 - Skip anything the user explicitly pushed back on or rejected.
 - Use second person ("you"). No em-dashes; use commas, colons, or parentheses.
-- Output ONLY the bullet list (or the no-substance fallback line). No intro, no outro, no headings.`;
+- Output ONLY the bullet list (or the word NONE). No intro, no outro, no headings.`;
 
 // Encore-only additions (round 11, 2026-11-14). The highlights are read by the
 // user as part of their own report, so they speak to the user directly and
@@ -159,9 +159,9 @@ serve(async (req) => {
   //      typing anything substantive — the LLM would otherwise pad to
   //      reach a target and end up paraphrasing the report itself.
   // We sum the *non-formulaic* user message length. Anything below
-  // ~200 chars total skips the model and writes a placeholder so the
-  // report still gets a chat_highlights row (avoids special-casing
-  // downstream).
+  // ~200 chars total skips the model and returns EMPTY highlights. There
+  // is deliberately no placeholder sentence: it would be untranslated copy
+  // in a non-English report. Every reader hides an empty highlights block.
   // Both languages are listed, and the English patterns are never removed:
   // historical transcripts are plain text with no language metadata, so
   // dropping them would make old English quick-reply clicks count as
@@ -190,8 +190,7 @@ serve(async (req) => {
   if (userSubstantiveChars < SUBSTANCE_THRESHOLD) {
     return new Response(
       JSON.stringify({
-        highlights:
-          '_(No substantive discussion to highlight beyond the report sections themselves.)_',
+        highlights: '',
         skipped_llm: true,
       }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
@@ -269,10 +268,13 @@ serve(async (req) => {
   }
 
   const json = await openaiResp.json();
-  const highlights = json?.choices?.[0]?.message?.content?.trim() ?? '';
-  if (!highlights) {
+  const raw = json?.choices?.[0]?.message?.content?.trim() ?? '';
+  if (!raw) {
     return errorResponse('Empty highlights returned', 502, corsHeaders);
   }
+  // NONE = the model found nothing worth keeping: return empty highlights,
+  // same as the pre-flight skip above.
+  const highlights = /^[_*\s]*NONE[._*\s]*$/i.test(raw) ? '' : raw;
 
   return new Response(JSON.stringify({ highlights }), {
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },

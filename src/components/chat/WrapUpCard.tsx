@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import { Sparkles, Check, AlertCircle, LayoutDashboard } from 'lucide-react';
 import { useWrapUp } from '@/hooks/useWrapUp';
 import { useToast } from '@/hooks/use-toast';
+import { isEmptyHighlights, stripHighlightsPlaceholder } from '@/lib/chatHighlights';
 
 // WrapUpCard — closure ritual at the end of the chat.
 //
@@ -112,12 +113,12 @@ export const WrapUpCard: React.FC<WrapUpCardProps> = ({ reportId, onCompleted, s
   };
 
   const handleSave = async () => {
-    // If the extract failed, save with addendum-only content. Otherwise
-    // use the extracted highlights plus optional addendum.
-    const body = highlights.trim() || (addendum.trim()
-      ? '_(No highlights extracted — see your notes below.)_'
-      : '');
-    if (!body && !addendum.trim()) {
+    // Highlights can legitimately be empty (the chat had nothing substantive
+    // to summarise); the save still goes through so the wrap-up completes.
+    // Only a FAILED extract with no note and no kept replies has nothing
+    // to save.
+    const body = highlights.trim();
+    if (phase === 'error' && !addendum.trim() && savedResponses.length === 0) {
       toast({
         title: 'Nothing to save',
         description: 'Add a note below or try regenerating the highlights.',
@@ -226,7 +227,7 @@ export const WrapUpCard: React.FC<WrapUpCardProps> = ({ reportId, onCompleted, s
             </div>
           )}
 
-          {(phase === 'review' || phase === 'saving' || phase === 'saved') && highlights && (
+          {(phase === 'review' || phase === 'saving' || phase === 'saved') && !isEmptyHighlights(highlights) && (
             <div className="mb-4">
               {/* Subtle subtitle so the bullet list doesn't begin abruptly
                   right after the descriptive paragraph above. */}
@@ -234,7 +235,7 @@ export const WrapUpCard: React.FC<WrapUpCardProps> = ({ reportId, onCompleted, s
                 {t('wrapUp.strategies', { defaultValue: 'Specific strategies from our conversation' })}
               </p>
               <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
-                {highlights}
+                {stripHighlightsPlaceholder(highlights)}
               </ReactMarkdown>
             </div>
           )}
