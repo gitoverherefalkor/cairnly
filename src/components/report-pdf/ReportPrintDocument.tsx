@@ -18,6 +18,7 @@ import { V4ChartBanner } from '@/components/dashboard/v2/V4ChartBanner';
 import { V4PersonalityRadarSVG } from '@/components/dashboard/v2/V4PersonalityRadarSVG';
 import { V4CareerMapSVG, V4CareerMapLegend } from '@/components/dashboard/v2/V4CareerMapSVG';
 import { PrintEncoreContext } from './printFlavor';
+import { stripHighlightsPlaceholder } from '@/lib/chatHighlights';
 import { V4CompareRadarSVG, V4CompareLegend } from '@/components/dashboard/v2/V4CompareRadarSVG';
 import {
   buildRadarAxes,
@@ -55,8 +56,20 @@ function isInternalSection(type: string): boolean {
   return type === 'init_summary' || /_feedback$/.test(type);
 }
 
+// chat_highlights without real content (empty, or only the legacy English
+// "nothing to highlight" line older rows carry) is left out of the document;
+// otherwise that legacy line is stripped and the rest (saved responses, the
+// user's note) kept.
+function cleanChatHighlights(sections: ReportSection[]): ReportSection[] {
+  return sections.flatMap((s) => {
+    if (s.section_type !== 'chat_highlights') return [s];
+    const content = stripHighlightsPlaceholder(s.content);
+    return content ? [{ ...s, content }] : [];
+  });
+}
+
 function orderSections(sections: ReportSection[]): ReportSection[] {
-  return [...sections].filter((s) => !isInternalSection(s.section_type)).sort((a, b) => {
+  return cleanChatHighlights(sections).filter((s) => !isInternalSection(s.section_type)).sort((a, b) => {
     const ai = SECTION_ORDER.indexOf(a.section_type);
     const bi = SECTION_ORDER.indexOf(b.section_type);
     if (ai === -1 && bi === -1) return (a.order_number ?? 0) - (b.order_number ?? 0);

@@ -9,7 +9,8 @@
 //   {
 //     report_id: string (uuid),
 //     highlights: string,        // markdown bullets from wrap-up-extract,
-//                                // possibly edited by the user
+//                                // possibly edited by the user. May be ''
+//                                // when the chat had nothing substantive.
 //     addendum?: string | null,  // optional free-text the user added
 //     saved_responses?: Array<{  // bot replies the user bookmarked inline
 //       content: string,         // markdown body of the message
@@ -67,7 +68,11 @@ serve(async (req) => {
   if (!report_id || typeof report_id !== 'string') {
     return errorResponse('report_id required', 400, corsHeaders);
   }
-  if (!highlights || typeof highlights !== 'string' || highlights.trim().length === 0) {
+  // Empty highlights are valid: wrap-up-extract returns '' when the chat had
+  // nothing substantive. The row is still written (below), because the chat
+  // detects a finished wrap-up by its existence and it carries any saved
+  // responses / addendum; readers hide an empty highlights block.
+  if (typeof highlights !== 'string') {
     return errorResponse('highlights required', 400, corsHeaders);
   }
 
@@ -135,7 +140,7 @@ serve(async (req) => {
   //      bookmarked inline. Preserves the deep-dive recipes that the
   //      summarizer would otherwise compress to a theme.
   //   3. Addendum — the user's own typed note from the wrap-up card.
-  const parts: string[] = [trimmedHighlights];
+  const parts: string[] = trimmedHighlights ? [trimmedHighlights] : [];
   if (cleanedSaved.length > 0) {
     parts.push(`\n\n##### ${wrapUpLabels.savedResponses}\n`);
     cleanedSaved.forEach((s, i) => {
@@ -145,7 +150,7 @@ serve(async (req) => {
   if (trimmedAddendum) {
     parts.push(`\n\n##### ${wrapUpLabels.alsoFlagged}\n\n${trimmedAddendum}`);
   }
-  const content = parts.join('');
+  const content = parts.join('').trim();
 
   // Ownership check: confirm the report belongs to the authenticated user.
   const { data: reportRow, error: reportLookupErr } = await supabase

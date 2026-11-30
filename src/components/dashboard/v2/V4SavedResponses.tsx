@@ -21,6 +21,7 @@ import DOMPurify from 'dompurify';
 import { Bookmark, ChevronDown, X } from 'lucide-react';
 import { useSavedChatResponses, type SavedChatResponse } from '@/hooks/useSavedChatResponses';
 import { PALETTE, FONT_DISPLAY, FONT_BODY } from './dashboardV2Shared';
+import { stripHighlightsPlaceholder } from '@/lib/chatHighlights';
 
 // Friendly label for the section a response was saved from. Falls back to a
 // generic tag when the section is unknown (null/legacy rows). The English
@@ -183,7 +184,11 @@ export const V4SavedResponses: React.FC<V4SavedResponsesProps> = ({
 
   const saved = savedResponses.filter((r) => inChapter(r.section_type, chapter));
 
-  const summaryContent = wrapUpSummary?.trim() ? summaryOnly(wrapUpSummary) : '';
+  // stripHighlightsPlaceholder drops the legacy English "nothing to
+  // highlight" line older rows carry, so such a row shows no summary at all.
+  const summaryContent = stripHighlightsPlaceholder(
+    wrapUpSummary?.trim() ? summaryOnly(wrapUpSummary) : '',
+  );
   // Combined rows: the conversation-wide wrap-up summary first (when present),
   // then the individually-kept replies for this chapter.
   const items = [
