@@ -150,6 +150,8 @@
     }
   },
   "careerPills": {
+    "tellMeMore": "Vertel me meer",
+    "showLess": "Minder tonen",
     "askAboutRole": "Vraag iets over deze rol",
     "move": "Stap: {{level}} · ontdek waarom",
     "moveFallback": "Is deze overstap haalbaar?",

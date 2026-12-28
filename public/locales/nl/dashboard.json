@@ -371,6 +371,10 @@
       "heading_one": "Hoe deze verschilt van je andere toprol",
       "heading_other": "Hoe deze verschilt van je andere toprollen"
     },
+    "careerDetail": {
+      "more": "Vertel me meer",
+      "less": "Minder tonen"
+    },
     "notForMe": {
       "dismiss": "Niets voor mij",
       "restore": "Toch weer tonen",

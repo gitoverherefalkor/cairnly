@@ -12,6 +12,7 @@ import remarkGfm from 'remark-gfm';
 import DOMPurify from 'dompurify';
 import { formatDate } from '@/lib/format';
 import { sectionText, sectionTitle } from '@/lib/sectionText';
+import { deepDetailText } from '@/lib/deepDetail';
 import { visibleCareerScore } from '@/lib/careerScore';
 import { companyContext } from '@/lib/companyContext';
 import { Activity, ArrowRight, BookOpen, Briefcase, CheckCircle2, ChevronRight, Clock, Coins, Download, EyeOff, FileText, FilePlus, Loader2, Lock, Map as MapIcon, Sparkles } from 'lucide-react';
@@ -316,6 +317,8 @@ interface CareerBodyMeta {
 interface CareerEntry {
   title: string;
   content: string;
+  // Long "Tell me more" text of an outside-the-box career ('' when none).
+  detail?: string;
   // report_sections.id for this specific career. Keys the "Not for me"
   // dismissal — see useDismissedCareers.
   sectionId: string;
@@ -624,6 +627,7 @@ export const DashboardV4: React.FC<DashboardV4Props> = ({
             sectionTitle(s, lang) || t('v4.fallback.career', { defaultValue: 'Career' }),
           ),
           content: sectionText(s, lang),
+          detail: deepDetailText(s, lang),
           sectionId: s.id,
           sectionType: s.section_type,
           meta: bodyMetaFor(s, lang, hideMatchScores),
@@ -3047,6 +3051,9 @@ const ReportAccordionRow: React.FC<{
           />
           <CareerBodyHeader meta={row.careers[activeCareer].meta} title={row.careers[activeCareer].title} />
           <AccordionContent content={row.careers[activeCareer].content} />
+          {row.careers[activeCareer].detail && (
+            <CareerDetail key={row.careers[activeCareer].sectionId} content={row.careers[activeCareer].detail} />
+          )}
         </div>
       )}
       {isOpen && row.content && !row.careers && (
@@ -3526,6 +3533,36 @@ const CareerBodyHeader: React.FC<{ meta?: CareerBodyMeta; title?: string | null 
           {meta.altTitles}
         </div>
       )}
+    </div>
+  );
+};
+
+// "Tell me more" under an outside-the-box career: closed until asked for.
+const CareerDetail: React.FC<{ content: string }> = ({ content }) => {
+  const { t } = useTranslation('dashboard');
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{ marginTop: 12 }}>
+      {open && <AccordionContent content={content} />}
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        style={{
+          background: 'none',
+          border: 'none',
+          padding: '6px 0',
+          cursor: 'pointer',
+          fontFamily: FONT_BODY,
+          fontWeight: 600,
+          fontSize: 14,
+          color: PALETTE.goldBright,
+        }}
+      >
+        {open
+          ? t('v4.careerDetail.less', { defaultValue: 'Show less' })
+          : t('v4.careerDetail.more', { defaultValue: 'Tell me more' })}
+      </button>
     </div>
   );
 };

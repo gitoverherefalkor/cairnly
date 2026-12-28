@@ -150,6 +150,8 @@
     }
   },
   "careerPills": {
+    "tellMeMore": "Tell me more",
+    "showLess": "Show less",
     "askAboutRole": "Ask about this role",
     "move": "Move: {{level}} · explore why",
     "moveFallback": "Can I get there from here?",

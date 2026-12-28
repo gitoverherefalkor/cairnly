@@ -2,6 +2,7 @@ import React from 'react';
 import { Activity, Map as MapIcon, Scale } from 'lucide-react';
 import type { ReportSection } from '@/hooks/useReportSections';
 import { hasTranslation, sectionTitle } from '@/lib/sectionText';
+import { deepDetailText } from '@/lib/deepDetail';
 import { PrintSheet } from './PrintPage';
 import { PrintSection } from './PrintSection';
 import { PrintCover } from './PrintCover';
@@ -13,7 +14,7 @@ import { PrintClosing } from './PrintClosing';
 import { isGroupType, breaksPage } from './printSectionMeta';
 import { filterDismissed, isSetAside, type DismissedRef } from '@/lib/dismissed';
 import { chapterFor, type Chapter, type PrintLang } from './printIntros';
-import { stripHtml, PALETTE, FONT_BODY } from '@/components/dashboard/v2/dashboardV2Shared';
+import { stripHtml, PALETTE, FONT_BODY, FONT_DISPLAY } from '@/components/dashboard/v2/dashboardV2Shared';
 import { V4ChartBanner } from '@/components/dashboard/v2/V4ChartBanner';
 import { V4PersonalityRadarSVG } from '@/components/dashboard/v2/V4PersonalityRadarSVG';
 import { V4CareerMapSVG, V4CareerMapLegend } from '@/components/dashboard/v2/V4CareerMapSVG';
@@ -96,6 +97,7 @@ const STRINGS = {
       'Where your strengths, values and the market meet, and the routes that follow from it.',
     preparedFor: (n: string) => (n ? `Prepared for ${n}` : 'Prepared for you'),
     contents: 'What’s inside',
+    deepDetailTitle: 'More about the surprising directions',
     radarEyebrow: 'Personality radar',
     radarTitle: 'How you actually work',
     radarBlurb:
@@ -121,6 +123,7 @@ const STRINGS = {
       'Waar je sterke punten, je waarden en de markt samenkomen, en welke routes daaruit volgen.',
     preparedFor: (n: string) => (n ? `Opgesteld voor ${n}` : 'Voor jou opgesteld'),
     contents: 'Wat je hier vindt',
+    deepDetailTitle: 'Meer over de verrassende richtingen',
     radarEyebrow: 'Persoonlijkheidsradar',
     radarTitle: 'Hoe je echt werkt',
     radarBlurb:
@@ -289,6 +292,7 @@ export const ReportPrintDocument: React.FC<{
   // as a bug in the report.
   const kept = filterDismissed(sections, dismissed);
   const ordered = orderSections(kept);
+  const deepRows = ordered.filter((s) => s.deep_detail?.content);
   // Deliberately the UNFILTERED list: language completeness is a property of
   // the report, not of what this render chose to show, and erring toward
   // English is the safe direction under the language contract.
@@ -563,6 +567,37 @@ export const ReportPrintDocument: React.FC<{
             </React.Fragment>
           );
         })}
+
+        {/* The long texts behind the outside-the-box cards. On screen they open
+            on request; on paper they sit together at the end so the main
+            document stays short. */}
+        {deepRows.map((s, i) => (
+          <React.Fragment key={`${s.id}-detail`}>
+            {i === 0 && (
+              <h2
+                style={{
+                  breakBefore: 'page',
+                  pageBreakBefore: 'always',
+                  fontFamily: FONT_DISPLAY,
+                  fontWeight: 700,
+                  fontSize: 21,
+                  letterSpacing: '-0.02em',
+                  color: PALETTE.canvasDeep,
+                  margin: '0 0 7mm 0',
+                }}
+              >
+                {t.deepDetailTitle}
+              </h2>
+            )}
+            <PrintSection
+              section={{ ...s, content: deepDetailText(s, lang), content_i18n: null, metadata: null }}
+              lang={lang}
+              first={i === 0}
+              level="nested"
+              showIntro={false}
+            />
+          </React.Fragment>
+        ))}
 
         {/* Sign-off and the toolkit CTAs. Generated from UNLOCK_LADDER so the
             printed promise cannot drift from the live one. */}

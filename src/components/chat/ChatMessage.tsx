@@ -6,6 +6,7 @@ import DOMPurify from 'dompurify';
 import { Check, ChevronDown, MessageCircle, Pencil, RotateCw, Route, MousePointerClick } from 'lucide-react';
 import { ALL_SECTIONS } from './ReportSidebar';
 import type { ReportSection } from '@/hooks/useReportSections';
+import { deepDetailMarkdown, deepDetailText } from '@/lib/deepDetail';
 import { sectionTitleCandidates } from '@/lib/sectionText';
 import {
   CareerScoreCard,
@@ -894,6 +895,15 @@ const CollapsibleCareerBlocks: React.FC<{
   // card was nested inside the first.
   const [openIndices, setOpenIndices] = useState<Set<number>>(new Set());
   const [everOpened, setEverOpened] = useState<Set<number>>(new Set());
+  // Cards whose long text ("Tell me more") is showing. Optional reading: it does
+  // not count towards "all cards opened".
+  const [detailIndices, setDetailIndices] = useState<Set<number>>(new Set());
+  const toggleDetail = (idx: number) =>
+    setDetailIndices((prev) => {
+      const next = new Set(prev);
+      next.has(idx) ? next.delete(idx) : next.add(idx);
+      return next;
+    });
   const firedRef = useRef(false);
 
   const toggle = (idx: number) => {
@@ -980,6 +990,8 @@ const CollapsibleCareerBlocks: React.FC<{
             const hasCard =
               (Number.isFinite(score) && score != null) || !!aiImpact || !!feasibility || !!mvc;
             const { size, rest } = splitSizeFromBody(block.body || '');
+            const detail = deepDetailText(section, i18n.language);
+            const detailOpen = detailIndices.has(idx);
 
             return (
               <div
@@ -1038,6 +1050,31 @@ const CollapsibleCareerBlocks: React.FC<{
                     <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
                       {rest}
                     </ReactMarkdown>
+                    {/* Long text of an outside-the-box card: already stored, so it
+                        opens at once. Only there when WF3D wrote one. */}
+                    {detail && (
+                      <div className="mt-3">
+                        {detailOpen && (
+                          <div className="mb-2 border-t border-gray-100 pt-1">
+                            <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+                              {deepDetailMarkdown(detail)}
+                            </ReactMarkdown>
+                          </div>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => toggleDetail(idx)}
+                          aria-expanded={detailOpen}
+                          className="inline-flex items-center gap-1 text-sm font-semibold text-atlas-teal hover:underline"
+                        >
+                          {t(detailOpen ? 'careerPills.showLess' : 'careerPills.tellMeMore')}
+                          <ChevronDown
+                            size={14}
+                            className={`transition-transform ${detailOpen ? 'rotate-180' : ''}`}
+                          />
+                        </button>
+                      </div>
+                    )}
                     {/* Per-card "ask about this role" button — gives the
                         user a frictionless way to discuss this specific
                         career without scrolling/copying. The chat

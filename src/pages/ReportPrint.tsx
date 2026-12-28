@@ -18,6 +18,7 @@ import {
 import { PRINT_CSS } from '@/components/report-pdf/printStyles';
 import { PRINT_BUILD } from '@/components/report-pdf/printBuild';
 import { dropStaleReplacementFields } from '@/lib/dropStaleReplacementFields';
+import { attachDeepDetails } from '@/lib/deepDetail';
 
 declare global {
   interface Window {
@@ -180,7 +181,10 @@ const ReportPrint: React.FC = () => {
         if (!res.ok) throw new Error(`report-print-data returned ${res.status}`);
         const json = (await res.json()) as PrintData;
         if (cancelled) return;
-        setData({ ...json, sections: (json.sections ?? []).map(dropStaleReplacementFields) });
+        setData({
+          ...json,
+          sections: attachDeepDetails((json.sections ?? []).map(dropStaleReplacementFields)),
+        });
       } catch (e) {
         if (cancelled) return;
         const msg = e instanceof Error ? e.message : String(e);

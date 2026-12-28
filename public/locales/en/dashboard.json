@@ -371,6 +371,10 @@
       "heading_one": "How it differs from your other top role",
       "heading_other": "How it differs from your other top roles"
     },
+    "careerDetail": {
+      "more": "Tell me more",
+      "less": "Show less"
+    },
     "notForMe": {
       "dismiss": "Not for me",
       "restore": "Bring it back",
