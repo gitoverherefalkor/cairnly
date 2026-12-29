@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -11,6 +11,10 @@ import { useAuth } from '@/hooks/useAuth';
 export function useLanguage() {
   const { i18n } = useTranslation();
   const { user } = useAuth();
+  // True while we apply the profile's own language. That change must not be
+  // written back: a slow write of the old value could overwrite the language
+  // claim-access-code sets on a new account in the same second.
+  const syncing = useRef(false);
 
   // On login, sync profile language → i18next
   useEffect(() => {
@@ -26,7 +30,8 @@ export function useLanguage() {
       // Only override if the profile has a saved preference
       // and it differs from the current i18next language
       if (data?.preferred_language && data.preferred_language !== i18n.language) {
-        i18n.changeLanguage(data.preferred_language);
+        syncing.current = true;
+        i18n.changeLanguage(data.preferred_language).finally(() => { syncing.current = false; });
       }
     };
 
@@ -36,7 +41,7 @@ export function useLanguage() {
   // When language changes, persist to profile if logged in
   useEffect(() => {
     const handleLanguageChanged = (lng: string) => {
-      if (!user) return;
+      if (!user || syncing.current) return;
 
       supabase
         .from('profiles')

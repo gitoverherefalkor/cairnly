@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import i18n from '@/i18n';
 import { supabase } from '@/integrations/supabase/client';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Loader2, CheckCircle, XCircle } from 'lucide-react';
@@ -12,6 +13,33 @@ import { takePendingAccessCode, type PendingAccessCode } from '@/lib/pendingAcce
 import { takePostAuthRedirect } from '@/lib/postAuthRedirect';
 import { isAdminEmail } from '@/lib/admins';
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+
+/**
+ * Shows the UI in the language the profile holds after a claim.
+ *
+ * An OAuth account starts with an 'en' profile and useLanguage switches the UI
+ * to that right after login. claim-access-code then sets the link's language on
+ * a new account, but the move to /dashboard is not a page load, so nothing
+ * re-read the profile: a Dutch candidate got the whole survey in English.
+ * Reading the profile (not the link) keeps an existing user's own choice.
+ */
+async function applyProfileLanguage(): Promise<void> {
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) return;
+    const { data } = await supabase
+      .from('profiles')
+      .select('preferred_language')
+      .eq('id', session.user.id)
+      .maybeSingle();
+    if (data?.preferred_language && data.preferred_language !== i18n.language) {
+      await i18n.changeLanguage(data.preferred_language);
+    }
+  } catch (err) {
+    // Language only; never block the sign-in over it.
+    console.error('Applying the profile language failed:', err);
+  }
+}
 
 /**
  * Binds the access code the person arrived with (remembered by
@@ -26,7 +54,10 @@ async function claimPendingCode(pending: PendingAccessCode, accessToken?: string
       body: { code: pending.code, lang: pending.lang },
       headers: token ? { Authorization: `Bearer ${token}` } : undefined,
     });
-    if (!error && data?.claimed) return null;
+    if (!error && data?.claimed) {
+      await applyProfileLanguage();
+      return null;
+    }
     return (data?.error as string | undefined) ?? 'We could not activate your access code.';
   } catch (err) {
     console.error('Claiming the access code failed:', err);
