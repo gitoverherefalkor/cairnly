@@ -4,8 +4,8 @@
   "active": true,
   "publicationStatus": {
     "status": "published",
-    "versionId": "9cf143f2-9b3c-4664-a3cc-c64eaba36a98",
-    "liveVersionId": "9cf143f2-9b3c-4664-a3cc-c64eaba36a98",
+    "versionId": "a42d7cb0-ebd2-45c2-bb74-18a1d5f9dd52",
+    "liveVersionId": "a42d7cb0-ebd2-45c2-bb74-18a1d5f9dd52",
     "pendingVersionId": null,
     "triggers": [
       {
@@ -22,8 +22,8 @@
     "errorMessage": null
   },
   "isArchived": false,
-  "versionId": "9cf143f2-9b3c-4664-a3cc-c64eaba36a98",
-  "activeVersionId": "9cf143f2-9b3c-4664-a3cc-c64eaba36a98",
+  "versionId": "a42d7cb0-ebd2-45c2-bb74-18a1d5f9dd52",
+  "activeVersionId": "a42d7cb0-ebd2-45c2-bb74-18a1d5f9dd52",
   "triggerCount": 1,
   "nodeCount": 55,
   "createdAt": "2026-07-06T12:39:39.077Z",
@@ -1561,7 +1561,7 @@
         2960
       ],
       "parameters": {
-        "jsCode": "// Who gets the deep outside-the-box route?\n// 'off'  = nobody\n// 'test' = only the user ids in TEST_USERS\n// 'all'  = everyone who chose \"Options I hadn't thought of\" in Encore 7.1\nconst MODE = 'test';\nconst TEST_USERS = ['863a7f49-a82f-47d7-91b1-f3fde7897488']; // Henk, fictional test profile\nlet wants = false;\ntry {\n  const facts = (($('Pull Init Summary').first().json.metadata) || {}).facts || {};\n  wants = [].concat(facts.worth_it || []).some((a) => /hadn.t thought of|niet aan had gedacht/i.test(String(a)));\n} catch (e) { wants = false; }\nreturn [{ json: { deep: wants && (MODE === 'all' || (MODE === 'test' && TEST_USERS.length > 0)), mode: MODE, test_users: TEST_USERS, report_id: $('Pull Init Summary').first().json.report_id } }];"
+        "jsCode": "// Who gets the deep outside-the-box route?\n// 'off'  = nobody\n// 'test' = only the user ids in TEST_USERS\n// 'all'  = everyone who chose \"Options I hadn't thought of\" in Encore 7.1\nconst MODE = 'all';\nconst TEST_USERS = ['863a7f49-a82f-47d7-91b1-f3fde7897488']; // Henk, fictional test profile\nlet wants = false;\ntry {\n  const facts = (($('Pull Init Summary').first().json.metadata) || {}).facts || {};\n  wants = [].concat(facts.worth_it || []).some((a) => /hadn.t thought of|niet aan had gedacht/i.test(String(a)));\n} catch (e) { wants = false; }\nreturn [{ json: { deep: wants && (MODE === 'all' || (MODE === 'test' && TEST_USERS.length > 0)), mode: MODE, test_users: TEST_USERS, report_id: $('Pull Init Summary').first().json.report_id } }];"
       }
     },
     {
