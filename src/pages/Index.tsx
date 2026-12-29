@@ -11,6 +11,7 @@ import Testimonial from '@/components/landing/Testimonial';
 import EmployersBand from '@/components/landing/EmployersBand';
 import PricingSection from '@/components/landing/PricingSection';
 import WhyWeBuiltThis from '@/components/landing/WhyWeBuiltThis';
+import OutdoorBand from '@/components/landing/OutdoorBand';
 import FAQ from '@/components/landing/FAQ';
 import FinalCTA from '@/components/landing/FinalCTA';
 import LandingFooter from '@/components/landing/LandingFooter';
@@ -42,6 +43,8 @@ import { organizationSchema, websiteSchema } from '@/lib/seo';
  *               their price (2026-10-15)
  *   WhyWeBuilt  the founder story, which supports the price rather than
  *               trailing behind it
+ *   OutdoorBand Dutch visitors only: one link to sister site buitenbanen.nl.
+ *               Below the price on purpose, so it doesn't send people away early
  *   FAQ         last objections
  *   FinalCTA    close
  *
@@ -71,6 +74,7 @@ const Index: React.FC = () => (
       <PricingSection />
       <EmployersBand />
       <WhyWeBuiltThis />
+      <OutdoorBand />
       <FAQ />
       <FinalCTA />
     </main>

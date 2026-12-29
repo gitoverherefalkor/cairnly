@@ -302,6 +302,12 @@
       "Found the job? Land it with our CV strength optimizer and personal cover letter assistant."
     ]
   },
+  "outdoorBand": {
+    "eyebrow": "Look beyond the office",
+    "title": "Your next job may not be behind a desk.",
+    "body": "You can work outdoors with a degree too, for example as an ecologist, hydrologist or construction site manager. On Buitenbanen.nl, by the maker of Cairnly, you can read what you'd do, what you'd earn and how big the switch is.",
+    "cta": "Visit Buitenbanen.nl"
+  },
   "employersBand": {
     "eyebrow": "For employers",
     "title": "Buying for a team?",
