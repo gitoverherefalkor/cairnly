@@ -1,0 +1,1911 @@
+{
+  "id": "lHNxcApPMwXChwnl",
+  "name": "WF3D - Encore deep outside-the-box",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "ad7faf9d-abbc-4fff-949e-ad0ba00de89e",
+    "liveVersionId": "ad7faf9d-abbc-4fff-949e-ad0ba00de89e",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "bc00f32d-3bde-416c-96ae-1bfb22fc693e",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "ad7faf9d-abbc-4fff-949e-ad0ba00de89e",
+  "activeVersionId": "ad7faf9d-abbc-4fff-949e-ad0ba00de89e",
+  "triggerCount": 0,
+  "nodeCount": 32,
+  "createdAt": "2026-12-28T19:30:15.799Z",
+  "updatedAt": "2026-12-29T09:55:19.580Z",
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": 600,
+    "availableInMCP": true,
+    "errorWorkflow": "FbsruPbuZI2Fgtc8"
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "Deep route for people who asked for options they had not thought of (Encore 7.1). Returns 2-3 checked short cards; long text is stored separately. Called by WF3P. Falls back (ok:false) on any problem.",
+  "connections": {
+    "Called by WF3P": {
+      "main": [
+        [
+          {
+            "node": "Read request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read request": {
+      "main": [
+        [
+          {
+            "node": "Get report texts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get report texts": {
+      "main": [
+        [
+          {
+            "node": "Get considered titles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get considered titles": {
+      "main": [
+        [
+          {
+            "node": "Build context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build context": {
+      "main": [
+        [
+          {
+            "node": "Long text only?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Long text only?": {
+      "main": [
+        [
+          {
+            "node": "One item per direction",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Start round",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per direction": {
+      "main": [
+        [
+          {
+            "node": "Write long text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model long text": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write long text",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format long text": {
+      "main": [
+        [
+          {
+            "node": "Test run?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test run?": {
+      "main": [
+        [
+          {
+            "node": "Return text, store nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Store long text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start round": {
+      "main": [
+        [
+          {
+            "node": "Think of 10 candidates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model candidates": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Think of 10 candidates",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Strict review": {
+      "main": [
+        [
+          {
+            "node": "Apply fixed rule",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model review": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Strict review",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply fixed rule": {
+      "main": [
+        [
+          {
+            "node": "Two or more left?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Two or more left?": {
+      "main": [
+        [
+          {
+            "node": "Write short cards",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Second round allowed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model cards": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write short cards",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check cards": {
+      "main": [
+        [
+          {
+            "node": "Cards usable?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cards usable?": {
+      "main": [
+        [
+          {
+            "node": "Start long text (no wait)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start long text (no wait)": {
+      "main": [
+        [
+          {
+            "node": "Return result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Second round allowed?": {
+      "main": [
+        [
+          {
+            "node": "Start round",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think of 10 candidates": {
+      "main": [
+        [
+          {
+            "node": "Split for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split for review": {
+      "main": [
+        [
+          {
+            "node": "Strict review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write short cards": {
+      "main": [
+        [
+          {
+            "node": "Proofread cards",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Proofread cards": {
+      "main": [
+        [
+          {
+            "node": "Check cards",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model proofread cards": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Proofread cards",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write long text": {
+      "main": [
+        [
+          {
+            "node": "Proofread long text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Proofread long text": {
+      "main": [
+        [
+          {
+            "node": "Format long text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model proofread long": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Proofread long text",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "bc00f32d-3bde-416c-96ae-1bfb22fc693e",
+      "name": "Called by WF3P",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "16efd490-5c83-4cfe-a2e3-9f89cf0df4f8",
+      "name": "Read request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// Input: { report_id, mode: 'cards' | 'detail', dry_run, picks }\n// cards  = choose the directions and write the short cards (WF3P waits for this)\n// detail = write the long text per direction (runs in the background)\n// dry_run = write nothing to the database (tests)\nconst j = $input.first().json || {};\nconst b = j.body && typeof j.body === 'object' ? j.body : j;\nif (!b.report_id) throw new Error('WF3D: report_id is missing');\nreturn [{ json: {\n  report_id: String(b.report_id),\n  mode: b.mode === 'detail' ? 'detail' : 'cards',\n  dry_run: b.dry_run === true || b.dry_run === 'true',\n  picks: Array.isArray(b.picks) ? b.picks : []\n} }];"
+      }
+    },
+    {
+      "id": "594e2b75-1354-4ed0-a326-74cb4dd42b45",
+      "name": "Get report texts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "url": "=https://pcoyafgsirrznhmdaiji.supabase.co/rest/v1/report_sections?report_id=eq.{{ $('Read request').first().json.report_id }}&section_type=in.(init_summary,approach,strengths,development,values)&select=report_id,section_type,content,language,metadata",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "jYr9UcuCbwO8Um80",
+          "name": "SB Cairnly (n8n cred)"
+        }
+      }
+    },
+    {
+      "id": "51bfc4d7-f7f2-4f18-9d07-5a0aabd21381",
+      "name": "Get considered titles",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "url": "=https://pcoyafgsirrznhmdaiji.supabase.co/rest/v1/enriched_jobs?report_id=eq.{{ $('Read request').first().json.report_id }}&select=career_title,alternate_titles",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "options": {}
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "jYr9UcuCbwO8Um80",
+          "name": "SB Cairnly (n8n cred)"
+        }
+      }
+    },
+    {
+      "id": "852f2384-d07d-4756-b877-7df23aa6464e",
+      "name": "Build context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// Everything the prompts need, in one place.\nconst NL = String.fromCharCode(10);\nconst req = $('Read request').first().json;\nconst rows = $('Get report texts').all().map((i) => i.json);\nconst init = rows.find((r) => r.section_type === 'init_summary');\nif (!init) throw new Error('WF3D: no fact sheet for this report');\nconst profile = ['approach', 'strengths', 'development', 'values']\n  .map((t) => (rows.find((r) => r.section_type === t) || {}).content).filter(Boolean).join(NL + '---' + NL);\n// Same source for the report language as WF3P: the profile sections.\nconst langRow = rows.find((r) => r.section_type !== 'init_summary') || init;\nconst lang = langRow.language === 'nl' ? 'nl' : 'en';\nconst roleRows = ((((init.metadata || {}).facts) || {}).roles || []).filter((r) => r && r.title);\nconst roles = roleRows.map((r) => '- ' + r.title + (r.organisation ? ' at ' + r.organisation : '') + (r.years ? ' (' + r.years + ')' : '')).join(NL) || 'See the fact sheet.';\nconst covered = $('Get considered titles').all().map((i) => i.json).filter((c) => c && c.career_title).map((c) => {\n  let alts = c.alternate_titles;\n  if (typeof alts === 'string') { try { alts = JSON.parse(alts); } catch (e) { alts = []; } }\n  if (!Array.isArray(alts)) alts = [];\n  return '- ' + c.career_title + (alts.length ? ' (also: ' + alts.join(', ') + ')' : '');\n}).join(NL);\nconst roleText = roleRows.map((r) => r.title).join(' ; ');\nconst road = /vrachtwagen|truck ?driver|lorry|hgv|buschauffeur|touringcar|taxi|bestelbus|koerier|courier|beroepschauffeur|rijinstructeur|driving instructor/i.test(roleText);\nconst writing_rules = [\n  '- Speak to the reader directly (\"you\", Dutch \"u\"). Warm, plain and honest. No cheerleading.',\n  '- Never use an em dash. Never use the pattern \"not X, but Y\" or \"X, no Y\" (Dutch: \"geen algoritme\"). No asides in italics.',\n  '- Never name an organisation, agency, brand, programme, register, job board or website, no abbreviation of one, and no local scheme or project name, even when the notes below do. Name the KIND of organisation instead.',\n  '- Never mention scores, checks, reviewers, candidates, the survey, question numbers, the profile, or that a direction is surprising or outside the box.',\n  '- Facts about the past: only what the fact sheet says. Never add years together or stretch a role: someone who led people from 2004 did not lead people for thirty years. No extra numbers, colleagues or stories. Write \"you said\" only before what they really said. Quotes stay exactly as they wrote them.',\n  '- Pay is always an estimate, always gross, one range for the hours they want. Never net amounts. If money is not the point for them, keep pay to one short remark.',\n  '- Never call a certificate, screening or course legally required, mandatory or required, and never write that it is not. Write that it is often asked and that they should ask the organisation. Only a protected profession is an exception.',\n  '- No legal, tax, benefit or pension claims. Say they should check that with an adviser.',\n  '- Never comment on their age or use age labels for them. Never write \"in your country\" and never print the broad region from the fact sheet.',\n  '- Never call the people they work with \"your partner\".',\n  '- The current year is ' + new Date().getFullYear() + '.'\n].join(NL);\nconst lang_rules = lang === 'nl' ? [\n  'Write everything in Dutch, formal u-form (u, uw; never je, jij, jouw). Plain Dutch, no English words in Dutch sentences. Write deeltijd, voltijd, ervaring, vaardigheden, oproepbaar, vast ritme, hoofdbegeleider, nagaan, dienst, meelopen, terugkoppeling and doorstroom; never part-time, skills, runnen, scope, on-call, freelance, steady, lead, checken, shift, schaduwen, feedback, flow, lairage or trauma-informed.',\n  'Before you answer, read every Dutch sentence once more for de/het, elk/elke, dit/deze and verb forms: elk bezoek, die regelmaat, in groot verdriet, u ziet, u vindt, u verliest, u geeft een briefing, vindt u, wordt u. No word-for-word translations from English. Amounts as €1.500. Lowercase u inside a sentence.',\n  'Titles: plain Dutch people would find in job or volunteer listings, singular, only the first word with a capital, no brackets, five words or fewer.',\n  'The AI impact rating word itself stays in English (Minimal, Moderate, High).'\n].join(NL) : 'Write in English (British spelling, amounts in EUR unless the fact sheet shows another country). Titles: real titles from job or volunteer listings, no brackets, five words or fewer.';\nreturn [{ json: { report_id: req.report_id, lang, facts: String(init.content || ''), profile, roles, covered: covered || '(none)', road,\n  licences: road ? 'a road vehicle, as named in their job titles' : 'no road licence shown; no driver training, driving exams or driving jobs',\n  year: new Date().getFullYear(), writing_rules, lang_rules } }];"
+      }
+    },
+    {
+      "id": "311ce390-79b5-4e2e-9500-80aed6b35833",
+      "name": "Long text only?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "mode-detail",
+              "leftValue": "={{ $('Read request').first().json.mode }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "detail"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5b996a20-7ef4-4bf2-b68f-ce31f313a02f",
+      "name": "One item per direction",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1340,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const picks = $('Read request').first().json.picks;\nreturn picks.map((p) => ({ json: { pick: p, card_title: p.card_title, order_number: p.order_number } }));"
+      }
+    },
+    {
+      "id": "62cc4fef-7550-4bdb-94db-95ff8e045420",
+      "name": "Write long text",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        1560,
+        -80
+      ],
+      "parameters": {
+        "promptType": "define",
+        "batching": {},
+        "text": "=You are Cairnly. The reader has seen a short card about \"{{ $json.card_title }}\" and asked for more. Write only what they need to decide whether to try it: 300 to 380 words. Do not repeat what the direction is or why it fits; the card said that.\n\nThe corrections win over the proposal.\n\n# FORMAT (keep the headings exactly, no title, no introduction, no ending)\n{{ $('Build context').first().json.lang === 'nl' ? `**Wat u echt gaat doen**\nDrie punten met een vet label: een gewone week.\n\n**Hoe u er komt**\nDrie stappen met een vet label van een of twee woorden, zonder datums maar met de duur: wat u al meebrengt, wat nog ontbreekt en ongeveer kost, en de eerste echte plek.\n\n**Uw eerste test**\nEen proef binnen twee weken, hooguit een halve dag en vrijwel gratis. Zeg bij welke uitkomst u doorgaat en bij welke u stopt.\n\n**Wat u vooraf moet weten**\nTwee punten met een vet label, eigen aan deze persoon en deze richting. Verwerk elke vraag uit must_check als iets om vooraf te vragen.\n\n**De praktische kant**\n- **Geld:** een zin.\n- **Tijd:** een zin.\n- **Plek:** een zin.` : `**What you'll actually do**\nThree bullets with a bold label: a normal week.\n\n**How you get there**\nThree steps with a bold label of one or two words, no dates but with how long each takes: what they already bring, what is missing and roughly costs, and the first real place.\n\n**Your first test**\nOne trial within two weeks, at most half a day and almost free. Say which result means go on and which means stop.\n\n**What to know first**\nTwo bullets with a bold label, specific to this person and this direction. Work every must_check question in as something to ask beforehand.\n\n**The practical side**\n- **Money:** one sentence.\n- **Time:** one sentence.\n- **Place:** one sentence.` }}\nEvery bullet starts with \"- \". Test money, time and place against their own limits.\n\n# WRITING RULES\n{{ $('Build context').first().json.writing_rules }}\n\n# LANGUAGE\n{{ $('Build context').first().json.lang_rules }}\n\n# THE DIRECTION\n{{ JSON.stringify($json.pick, null, 1) }}\n\n# FACT SHEET\n{{ $('Build context').first().json.facts }}\n\n# ROLES THEY HAVE HELD\n{{ $('Build context').first().json.roles }}"
+      },
+      "retryOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "21256730-b747-4737-91d9-938a8aa87d99",
+      "name": "Model long text",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        120
+      ],
+      "parameters": {
+        "model": "anthropic/claude-sonnet-4.6",
+        "options": {
+          "maxTokens": 3000
+        }
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "gGM2sOHB72WgN7UU",
+          "name": "OpenRouter account 2"
+        }
+      }
+    },
+    {
+      "id": "1294d100-d4d8-4ca5-8109-20c3d48829cc",
+      "name": "Format long text",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1860,
+        -80
+      ],
+      "parameters": {
+        "jsCode": "// Same look as the other sections: h5 subheads, bold labels. An incomplete text is not stored; the card then simply has no button.\nconst NL = String.fromCharCode(10);\nconst ctx = $('Build context').first().json;\nconst HEADS = ctx.lang === 'nl' ? ['Wat u echt gaat doen', 'Hoe u er komt', 'Uw eerste test', 'Wat u vooraf moet weten', 'De praktische kant'] : [\"What you'll actually do\", 'How you get there', 'Your first test', 'What to know first', 'The practical side'];\nconst items = $('One item per direction').all();\nconst originals = $('Write long text').all();\nconst tidy = (s) => String(s || '').split(String.fromCharCode(8217)).join(\"'\").replace(/ *\\u2014 */g, ', ').trim();\nconst complete = (s) => HEADS.every((h) => s.includes('**' + h + '**'));\nconst out = [];\n$input.all().forEach((it, i) => {\n  const src = items[i].json;\n  // Use the proofread text, unless the proofreading failed or changed the shape; then the original.\n  const original = tidy((originals[i] || { json: {} }).json.text);\n  const proofread = tidy(it.json.text);\n  let t = complete(proofread) && proofread.length > original.length * 0.8 && proofread.length < original.length * 1.2 ? proofread : original;\n  if (!complete(t)) return;\n  t = t.slice(t.indexOf('**' + HEADS[0] + '**'));\n  HEADS.forEach((h) => { t = t.replace('**' + h + '**', '<h5>' + h + '</h5>' + NL); });\n  t = t.replace(/[*][*](.+?)[*][*]/g, '<strong>$1</strong>')\n    .split(NL).filter((line) => !/^ *-{3,} *$/.test(line)).join(NL).replace(/\\n{3,}/g, NL + NL).trim();\n  out.push({ json: { report_id: ctx.report_id, section_type: 'outside_box_detail', title: '<h3><strong>' + src.card_title + '</strong></h3>', content: t, order_number: src.order_number, language: ctx.lang, metadata: { for_title: src.card_title } } });\n});\nreturn out;"
+      }
+    },
+    {
+      "id": "3ecfea7d-4892-4837-b2fb-4866ba4a6302",
+      "name": "Test run?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2080,
+        -80
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "dry-run",
+              "leftValue": "={{ $('Read request').first().json.dry_run }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5c6684f3-1f5b-440a-8add-683eee3af5f5",
+      "name": "Return text, store nothing",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2320,
+        -180
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "5cbcc45a-e92f-4aa0-8120-96d6dc264c23",
+      "name": "Store long text",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2320,
+        0
+      ],
+      "parameters": {
+        "tableId": "report_sections",
+        "dataToSend": "autoMapInputData"
+      },
+      "retryOnFail": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "jYr9UcuCbwO8Um80",
+          "name": "SB Cairnly (n8n cred)"
+        }
+      }
+    },
+    {
+      "id": "805a5bae-e431-4a5a-96b0-2b7cd5eb293e",
+      "name": "Start round",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1340,
+        460
+      ],
+      "parameters": {
+        "jsCode": "// Round 1 starts empty. Round 2 gets the survivors of round 1 and the reasons why the others fell off.\nif ($runIndex === 0) return [{ json: { round: 1, pool: [], second_round: '' } }];\nconst p = $input.first().json;\nconst NL = String.fromCharCode(10);\nreturn [{ json: { round: p.round + 1, pool: p.pool, second_round: [\n  '# SECOND ROUND',\n  'A strict reviewer checked an earlier list and too few directions survived. Give 16 NEW directions that would survive. Do not repeat these titles or near-copies of them:',\n  p.notes,\n  'Before you think about how surprising a direction is, make sure it meets every limit: money, hours, place, fixed days, and nothing they are glad to leave behind as more than a small part of the week. Stay honest: do not raise pay or shorten routes to make a direction fit.'\n].join(NL) } }];"
+      }
+    },
+    {
+      "id": "d9a62597-adec-40b0-b295-03bcd20ca954",
+      "name": "Think of 10 candidates",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        1560,
+        460
+      ],
+      "parameters": {
+        "promptType": "define",
+        "batching": {},
+        "text": "=You find surprising directions for one person at, near or past the end of a long working life. They may not need a job; they need a reason and a shape for their week. Directions can be paid work, freelance, a small business, volunteering with substance, teaching, craft, hands-on work, or an appointed role.\n\nThis person said they hope to find options they had not thought of. Give 16 candidates. A separate strict reviewer picks the best 2 or 3 and rejects anything that is the old function somewhere else, so spread out: at least 12 clearly different worlds, no two variations of one idea.\n\n# WHAT MAKES A GOOD CANDIDATE\n- A NEW WORLD. A field, community or setting that no role, board seat, committee, club or volunteer post in their history touches.\n- NEW DAILY WORK. The same function for another client group or sector is not new. Someone who planned and supervised gets no planner, coordinator, supervisor, team leader or shift lead somewhere else, but for example a skilled trade or public-facing work where calm and order matter. Someone who advised on money gets no valuing, assessing, arbitrating, reviewing figures, treasurer post or advice on money, for whoever it may be. Their own contact would have to say \"I would never have thought of that, but yes\".\n- NOT THE SAFE MOVE. No consulting, advisory, interim, board, mediation, mentoring or coaching version of their past work, no old job under a new label, and nothing that matches or echoes the already considered titles below (including the \"also\" titles).\n- SERVES WHAT MATTERS MOST TO THEM NOW, who they want to be useful to, and how they like to work with people (alone, one to one, in a group). At least 8 of the 16 are directly useful to people they say they care about.\n- BUILT ON THEIR OWN EVIDENCE, in this order: when they felt most useful, what they loved about their work, an audience they want to serve that the considered titles do not serve yet, details in their role texts. What they carry over is a QUALITY (calm, precision, solving puzzles, explaining, patience, a sharp eye), not their old task list. Use a hobby only when they mention it. Never one anecdote turned into a job.\n- NOT THEIR OWN IDEA. If they named an idea, leave it out; it is handled elsewhere.\n- WORTHY OF THEIR EXPERIENCE. They should feel seen, never insulted. The work asks for a skill, judgement, or trust from customers or colleagues, and their long experience makes them better at it than a beginner. Never entry-level routine work that anyone could start tomorrow: no production line, sorting, packing, order picking, loading, shelf filling, greeter, badge-scanning, cleaning or keep-them-busy roles, no slaughter or meat processing, nothing most people would be shocked to be offered. A title that starts with a plain word for worker, operative, hand, assistant or crew member is nearly always too low. Skilled hands-on work is worthy.\n- A REAL TITLE that exists in job or volunteer listings where they live, five words or fewer, no brackets, no organisation names. Do not weld words together. Prefer roles that exist in almost every region over rare ones; rare, project-based or irregular roles are usually rejected.\n- WITHIN THEIR LIMITS: hours, fixed days, travel, place, whether it needs to pay, energy, and everything they are glad to leave behind. If they need income, unpaid roles are out. No route longer than about a year of learning next to normal life.\n- A REALISTIC WAY IN. No volunteer role at a court or public authority unless such bodies really recruit volunteers for it. No examiner or instructor role for a licence they do not hold. No care coordinator role without a care background.\n- Drop anything where AI already does most of the work.\n- Never name an organisation, agency, company, website, job board or town anywhere in your answer. Write the kind of organisation.\n\n{{ $json.second_round }}\n\n# FACT SHEET\n{{ $('Build context').first().json.facts }}\n\n# PERSONALITY PROFILE\n{{ $('Build context').first().json.profile }}\n\n# ROLES THEY HAVE HELD\n{{ $('Build context').first().json.roles }}\nLicences: {{ $('Build context').first().json.licences }}\n\n# ALREADY CONSIDERED TITLES\n{{ $('Build context').first().json.covered }}\n\n# OUTPUT, IN TWO PARTS\nPART 1, a plan of at most 200 words in short notes, without square brackets:\n- Old function: one line.\n- Title words that would betray the old function: six to ten words. None of them may appear in your titles.\n- Three qualities they carry over, each with the fact it rests on.\n- Money: needed or not, and the lowest gross amount that would do.\n- Twenty worlds far from their history. Strike the ones that break a limit.\nPART 2, a JSON array of 16 objects made from the worlds that are left, in English, no double quotes inside values, each value at most 18 words:\n[{\"n\":1,\"title\":\"\",\"world\":\"2-4 words\",\"what_it_is\":\"\",\"evidence\":\"the exact answer or fact it is built on\",\"bridge\":\"why their experience makes them unusually useful there\",\"route_in\":\"how people really get in from this background\",\"learning_time\":\"\",\"pay_estimate\":\"gross, for the hours they want\",\"biggest_doubt\":\"\"}]\nWrite nothing between the parts and nothing after the array. Do not check the candidates one by one: the reviewer does that."
+      },
+      "retryOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "d6306450-6dfb-4a53-81f7-cb67704f8ae0",
+      "name": "Model candidates",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        680
+      ],
+      "parameters": {
+        "model": "anthropic/claude-sonnet-4.6",
+        "options": {
+          "maxTokens": 9000
+        }
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "gGM2sOHB72WgN7UU",
+          "name": "OpenRouter account 2"
+        }
+      }
+    },
+    {
+      "id": "b42665af-5cb5-4dd6-8720-5ce889486291",
+      "name": "Strict review",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        1860,
+        460
+      ],
+      "parameters": {
+        "promptType": "define",
+        "batching": {},
+        "text": "=You are a sceptical career adviser. Another adviser proposed surprising directions for one person at the end of a long working life. You did not write them. Check every one strictly. You do not choose; a fixed rule does that afterwards.\n\nThis person asked for something they had not thought of. So being new to a field, starting without old contacts or not using their professional knowledge is the point, never a reason for a doubt or a fail in any check. What counts as using their experience is maturity, judgement, calm, reliability, a sharp eye and a way with people.\n\n# HARD CHECKS\nGive each check a verdict (pass, doubt or fail) and a \"why\" with the number or fact it rests on, at most 20 words.\n- pay: does it bring what they said about money? Work out the realistic gross pay for the hours they want. If extra income matters and it pays nothing or close to nothing = fail. If the income is uncertain or slow = doubt. If money is not the point, or a little is a bonus = pass.\n- step: time, study and cost until the first real start. More than about a year, or a qualification they lack and cannot get within it = fail.\n- avoid: compare the daily work with every item they are glad to leave behind, their fixed days, travel limit and health or energy remarks they really made. If an item is more than a small part of a normal week = fail. If it depends on the organisation = doubt. A short report or handover is not a meeting; do not stretch an item to something they did not name.\n- real_place: is this a real title with enough real posts, customers or volunteer places near them for the hours they want? Exists only on paper or a few hours a year = fail.\n- top_wants: compare with what they say matters most and with who they want to be useful to. Clearly against one of these = fail. Partly = doubt. \"My experience being valued\" is met when people there would be glad of someone with their maturity and judgement; it does not ask for their old expertise. \"Keeping my mind busy\" is met when the work has problems to solve or something to keep learning.\n- new_world: fail when a role or organisation in their history touches this world AND the kind of work is similar, when it is an old role under a new name, or when it matches or echoes an already considered title. Also fail when it is their old function (planning, coordinating, supervising, advising, selling, and so on) moved to another sector: a former colleague would say \"of course\". Doubt when the field is familiar but the work is truly new.\n- worthy: is this work a grown-up with a long career can be proud to tell friends about? Entry-level routine work that anyone could start tomorrow without learning anything (production line, sorting, packing, order picking, loading, shelf filling, cleaning) = fail, also when it is honest work and pays enough. A craft or skilled trade, also as a learner, or work with own judgement, customers, pupils or real responsibility = pass. In between = doubt.\nDo not soften a check to keep enough candidates, and do not look for objections either: when you see no concrete problem, the verdict is pass.\n\n# SCORES (for every candidate, also failed ones; do not subtract for doubts, that happens later)\n- new (0-30): 25-30 = new world and new daily work; 20-24 = new world, the daily work borrows one part of an old role; under 20 = mostly the old function; under 10 = near-copy.\n- fit (0-40): how well it matches who they are and what they love, want and are good at with people, built on real evidence in the fact sheet. Lack of knowledge of the field does not lower it.\n- reachable (0-30): a real title with real openings and a believable way in from this background.\n- ai_impact: Minimal, Moderate, High, Severe or Critical. Count robots and machines too.\n- world: two or three words; use the same words for candidates in the same world.\n- setting: exactly one word from this list, by where the work happens and who it is for: care (illness, dementia, dying, grief), justice, newcomers, education, culture, nature, animals, craft, food, trade, technical, safety, transport, tourism, sport, government, ceremony, other.\n- corrections: correct any wrong claim about route, qualifications or pay, at most 40 words. Do not trust the proposer. Leave the law out of it: a certificate, screening or course that employers ask for is \"often asked\". Only a protected profession is an exception.\n- must_check: for every doubt, one short question the person can ask before starting. Empty list when there is no doubt.\nNever name an organisation, agency, company, website, job board or town anywhere in your answer. Write the kind of organisation.\n\n# OUTPUT\nOnly JSON, no double quotes inside values:\n{\"reviews\":[{\"n\":1,\"title\":\"\",\"pay\":{\"verdict\":\"\",\"why\":\"\"},\"step\":{\"verdict\":\"\",\"why\":\"\"},\"avoid\":{\"verdict\":\"\",\"why\":\"\"},\"real_place\":{\"verdict\":\"\",\"why\":\"\"},\"top_wants\":{\"verdict\":\"\",\"why\":\"\"},\"new_world\":{\"verdict\":\"\",\"why\":\"\"},\"worthy\":{\"verdict\":\"\",\"why\":\"\"},\"new\":0,\"fit\":0,\"reachable\":0,\"ai_impact\":\"\",\"world\":\"\",\"setting\":\"\",\"corrections\":\"\",\"must_check\":[]}]}\n\n# FACT SHEET\n{{ $('Build context').first().json.facts }}\n\n# ROLES THEY HAVE HELD\n{{ $('Build context').first().json.roles }}\nLicences: {{ $('Build context').first().json.licences }}\n\n# ALREADY CONSIDERED TITLES\n{{ $('Build context').first().json.covered }}\n\n# CANDIDATES\n{{ $json.text }}"
+      },
+      "retryOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "d436146f-2994-4ffc-9d27-511fd8d0f026",
+      "name": "Model review",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        1860,
+        680
+      ],
+      "parameters": {
+        "model": "anthropic/claude-sonnet-4.6",
+        "options": {
+          "maxTokens": 9000
+        }
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "gGM2sOHB72WgN7UU",
+          "name": "OpenRouter account 2"
+        }
+      }
+    },
+    {
+      "id": "4009095c-032f-4e48-a9fc-567e28458e45",
+      "name": "Apply fixed rule",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        460
+      ],
+      "parameters": {
+        "jsCode": "// The model checks, this code decides. Rule: any fail or more than 2 doubts removes a candidate;\n// total = new + fit + reachable - 5 per doubt; needs new >= 20 and total >= 60; no Severe/Critical AI impact; max 3.\n// One pick per setting (care, justice, nature...), so nobody gets three hospice-like cards.\n// Only when that leaves fewer than 2, a second one from the same setting may fill the gap.\nconst NL = String.fromCharCode(10);\nconst CHECKS = ['pay', 'step', 'avoid', 'real_place', 'top_wants', 'new_world', 'worthy'];\n// Finds the JSON even when the model wrote loose text (with brackets) before it.\nconst grab = (t, start, close) => { const s = String(t || ''); const a = s.search(start), b = s.lastIndexOf(close); if (a < 0 || b <= a) return null; try { return JSON.parse(s.slice(a, b + 1)); } catch (e) { return null; } };\nconst round = $('Start round').first(0, $runIndex).json;\nconst proposals = grab($('Think of 10 candidates').first(0, $runIndex).json.text, /\\[\\s*\\{/, ']') || [];\nconst reviews = $input.all().flatMap((i) => (grab(i.json.text, /\\{\\s*\"reviews\"/, '}') || {}).reviews || []);\nconst verdict = (r, k) => { const v = String(((r || {})[k] || {}).verdict || '').toLowerCase().trim(); return v === 'pass' || v === 'doubt' ? v : 'fail'; };\nconst ROAD = /vrachtwagen|chauffeur|rijexam|rijinstruct|rijschool|code 95|truck ?driver|lorry|hgv|driving (exam|instruct|test|school)|driver (training|trainer|assessor)|bus driver/i;\nconst hasRoad = $('Build context').first().json.road;\n// Two worlds count as the same when they share a telling word.\nconst DULL = ['services', 'service', 'sector', 'world', 'community', 'public', 'local', 'work', 'support', 'people'];\nconst words = (w) => String(w || '').toLowerCase().split(/[^a-z]+/).filter((x) => x.length > 4 && !DULL.includes(x));\nconst sameWorld = (a, b) => a.world === b.world || words(a.world).some((x) => words(b.world).includes(x));\nconst sameSetting = (a, b) => !!a.setting && a.setting !== 'other' && a.setting === b.setting;\nconst notes = [];\nconst fresh = [];\nfor (const r of reviews) {\n  const proposal = proposals.find((p) => Number(p.n) === Number(r.n)) || proposals.find((p) => p.title === r.title);\n  if (!proposal) continue;\n  const v = CHECKS.map((k) => verdict(r, k));\n  const doubts = v.filter((x) => x === 'doubt').length;\n  const total = (Number(r.new) || 0) + (Number(r.fit) || 0) + (Number(r.reachable) || 0) - 5 * doubts;\n  const why = CHECKS.filter((k, i) => v[i] !== 'pass').map((k) => k + ': ' + ((r[k] || {}).why || 'no verdict')).join('; ');\n  const ok = !v.includes('fail') && doubts <= 2 && Number(r.new) >= 20 && total >= 60\n    && ['Minimal', 'Moderate', 'High'].includes(String(r.ai_impact || '').trim()) && (hasRoad || !ROAD.test(proposal.title));\n  notes.push('- ' + proposal.title + ': ' + (ok ? 'already kept, do not repeat' : (why || 'not surprising or not strong enough')));\n  if (ok) fresh.push({ title: proposal.title, world: String(r.world || proposal.world || '').toLowerCase().trim(), setting: String(r.setting || '').toLowerCase().trim(), total, doubts, new: r.new, fit: r.fit, reachable: r.reachable,\n    ai_impact: r.ai_impact, corrections: r.corrections || '', must_check: Array.isArray(r.must_check) ? r.must_check : [], checks: Object.fromEntries(CHECKS.map((k) => [k, r[k]])), proposal });\n}\nconst pool = round.pool.concat(fresh).sort((a, b) => b.total - a.total);\nconst picks = [];\nconst fill = (max, clash) => { for (const c of pool) {\n  if (picks.length >= max) break;\n  if (picks.some((p) => clash(p, c) || p.title.toLowerCase() === c.title.toLowerCase())) continue;\n  picks.push(c);\n} };\nfill(3, (p, c) => sameWorld(p, c) || sameSetting(p, c));\nif (picks.length < 2) fill(2, sameWorld);\nreturn [{ json: { round: round.round, pool, picks, pick_count: picks.length, enough: picks.length >= 2, again: picks.length < 2 && round.round < 2, reviewed: reviews.length, notes: notes.join(NL) || '- (the earlier list could not be read)' } }];"
+      }
+    },
+    {
+      "id": "de1d912e-b1a8-4a4b-9ed7-8618d1454f18",
+      "name": "Two or more left?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2380,
+        460
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "enough-picks",
+              "leftValue": "={{ $json.enough }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7e315ba9-9639-4cef-ab29-ddfa1aa176ea",
+      "name": "Write short cards",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        2640,
+        360
+      ],
+      "parameters": {
+        "promptType": "define",
+        "batching": {},
+        "text": "=You are Cairnly. Write {{ $json.pick_count }} short cards for someone who hoped to find options they had not thought of. Readers find our texts long, so every card is short: 90 to 115 words in total, headings included. One fact per sentence, no summing up. A longer text is written separately; do not mention it.\n\nThe directions are settled. Keep their order. The corrections win over the proposal.\n\n# FORMAT for each card (keep the headings exactly, start directly with \"1.\", no divider lines)\n{{ $('Build context').first().json.lang === 'nl' ? `1. Titel\n\n**Overzicht**\nEen of twee korte zinnen die een leek begrijpt.\n\n**Waarom dit bij u past**\nTwee zinnen: de brug vanuit een concreet feit van deze persoon, en wat er nieuw aan is.\n\n**Let op:** een zin met het belangrijkste dat kan tegenvallen voor juist deze persoon.\n\n**Werkvorm en realiteit**\nEen zin: in loondienst, als zelfstandige, eigen bedrijf, vrijwilliger of benoemd, en hoe iemand er echt binnenkomt.\n\n**AI-impact op deze rol**\nMinimal, Moderate of High, dan een punt, dan een korte zin waarom.\n\n<!--move:Reframe-->` : `1. Title\n\n**Overview**\nOne or two short sentences a layperson understands.\n\n**Why this might be a fit**\nTwo sentences: the bridge from one concrete fact about this person, and what is new about it.\n\n**Heads-up:** one sentence with the main thing that could disappoint this person in particular.\n\n**Path Type & Reality**\nOne sentence: employee, freelance, own business, volunteer or appointed, and how people really get in.\n\n**AI Impact on this role**\nMinimal, Moderate or High, then a full stop, then one short sentence why.\n\n<!--move:Reframe-->` }}\n\nThe last line of each card is that hidden comment with ONE of: Ready now, Reframe, Upskill, Retrain. Use the AI impact rating given for each direction.\n\n# WRITING RULES\n{{ $('Build context').first().json.writing_rules }}\n\n# LANGUAGE\n{{ $('Build context').first().json.lang_rules }}\n\n# THE DIRECTIONS\n{{ JSON.stringify($json.picks, null, 1) }}\n\n# FACT SHEET\n{{ $('Build context').first().json.facts }}\n\n# ROLES THEY HAVE HELD\n{{ $('Build context').first().json.roles }}"
+      },
+      "retryOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "6e5083bb-206e-4b6a-9d16-71f177a61eee",
+      "name": "Model cards",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        560
+      ],
+      "parameters": {
+        "model": "anthropic/claude-sonnet-4.6",
+        "options": {
+          "maxTokens": 3000
+        }
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "gGM2sOHB72WgN7UU",
+          "name": "OpenRouter account 2"
+        }
+      }
+    },
+    {
+      "id": "c0b60865-9241-43ec-a8a9-70c301eb8e7e",
+      "name": "Check cards",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2940,
+        360
+      ],
+      "parameters": {
+        "jsCode": "// The cards must fit what WF3P (Parse OOB) expects. Anything odd: ok = false and WF3P uses its normal route.\nconst NL = String.fromCharCode(10);\nconst lang = $('Build context').first().json.lang;\nconst req = $('Read request').first().json;\nconst picks = $('Apply fixed rule').last().json.picks;\nconst HEADS = lang === 'nl' ? ['Overzicht', 'Waarom dit bij u past', 'Werkvorm en realiteit', 'AI-impact op deze rol'] : ['Overview', 'Why this might be a fit', 'Path Type & Reality', 'AI Impact on this role'];\n// Use the proofread text, unless the proofreading failed or changed the shape; then the original.\nconst original = String($('Write short cards').first().json.text || '');\nconst proofread = String($input.first().json.text || '');\nconst count = (t, s) => t.split(s).length - 1;\nconst sameShape = proofread.length > original.length * 0.8 && proofread.length < original.length * 1.2\n  && ['<!--move:'].concat(HEADS.map((h) => '**' + h + '**')).every((s) => count(proofread, s) === count(original, s));\nconst raw = (sameShape ? proofread : original).replace(/ *\\u2014 */g, ', ')\n  .split(NL).filter((line) => !/^ *-{3,} *$/.test(line)).join(NL).trim();\nconst MOVE = /<!--move:(Ready now|Reframe|Upskill|Retrain)-->/;\n// Put the four blocks in the fixed order; the model sometimes swaps them.\nconst inOrder = (card) => {\n  const at = HEADS.map((h) => card.indexOf('**' + h + '**'));\n  if (at.some((i) => i < 0)) return card;\n  const move = (card.match(MOVE) || [''])[0];\n  const body = card.replace(MOVE, '').trimEnd();\n  const starts = at.slice().sort((a, b) => a - b);\n  const block = (i) => { const next = starts.find((s) => s > i); return body.slice(i, next === undefined ? undefined : next).trim(); };\n  return [body.slice(0, starts[0]).trim(), ...at.map(block), move].filter(Boolean).join(NL + NL);\n};\nconst cards = raw.split(/(?=^[0-9]+[.] +)/m).map((s) => s.trim()).filter((s) => /^[0-9]+[.] +/.test(s)).map(inOrder);\nconst text = cards.join(NL + NL);\nconst problems = [];\nif (cards.length !== picks.length) problems.push('expected ' + picks.length + ' cards, got ' + cards.length);\nconst titles = cards.map((c) => c.split(NL)[0].replace(/^[0-9]+[.] +/, '').replace(/[*]/g, '').trim());\ncards.forEach((c, i) => {\n  HEADS.forEach((h) => { if (!c.includes(h)) problems.push('card ' + (i + 1) + ' misses ' + h); });\n  if (!MOVE.test(c)) problems.push('card ' + (i + 1) + ' misses the move rating');\n  if (!titles[i]) problems.push('card ' + (i + 1) + ' has no title');\n});\nconst ok = problems.length === 0;\nreturn [{ json: { ok, text: ok ? text : '', titles, problems, report_id: req.report_id, dry_run: req.dry_run, mode: 'detail', proofread: sameShape,\n  words: cards.map((c) => c.replace(/<!--.*?-->/g, '').split(/\\s+/).filter(Boolean).length),\n  picks: picks.map((p, i) => ({ ...p, card_title: titles[i] || p.title, order_number: i + 1 })) } }];"
+      }
+    },
+    {
+      "id": "42b91839-a656-4fee-87f6-122f25f5bbb7",
+      "name": "Cards usable?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3160,
+        360
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "cards-ok",
+              "leftValue": "={{ $json.ok }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a0532abb-00e9-413c-bb12-5b854fa9d546",
+      "name": "Start long text (no wait)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        3380,
+        260
+      ],
+      "parameters": {
+        "source": "database",
+        "mode": "once",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "options": {
+          "waitForSubWorkflow": "={{ $json.dry_run }}"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "e4bebb8b-0c41-413c-bd7c-2f0be013c6d7",
+      "name": "Return result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3620,
+        460
+      ],
+      "parameters": {
+        "jsCode": "// What WF3P gets back. ok = false always means: use the normal outside-the-box route.\nconst rule = $('Apply fixed rule').last().json;\nif (!$('Check cards').isExecuted) return [{ json: { ok: false, reason: 'fewer than 2 directions passed the checks', picks: rule.picks.length, rounds: rule.round, notes: rule.notes } }];\nconst c = $('Check cards').first().json;\nconst out = { ok: c.ok, text: c.text, titles: c.titles, words: c.words, problems: c.problems, rounds: rule.round };\nif (c.dry_run) { out.notes = rule.notes; out.picks = c.picks; out.details = $('Start long text (no wait)').isExecuted ? $('Start long text (no wait)').all().map((i) => i.json) : []; }\nreturn [{ json: out }];"
+      }
+    },
+    {
+      "id": "ce930c16-5fd6-4392-a05b-8b84d3b983e4",
+      "name": "Second round allowed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2600,
+        760
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "second-round",
+              "leftValue": "={{ $json.again && $json.pick_count > 0 }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "d88c9d22-c673-468a-b340-73e6903f2004",
+      "name": "Split for review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1720,
+        460
+      ],
+      "parameters": {
+        "jsCode": "// Groups of at most 4 are reviewed at the same time, so 16 candidates take no longer than 4.\n// The model writes a short plan first, so look for the start of the real list: a [ directly followed by {.\nconst s = String($input.first().json.text || '');\nlet list = [];\ntry { list = JSON.parse(s.slice(s.search(/\\[\\s*\\{/), s.lastIndexOf(']') + 1)); } catch (e) { list = []; }\nif (list.length < 5) return [{ json: { text: s } }];\nconst parts = [];\nfor (let i = 0; i < list.length; i += 4) parts.push(list.slice(i, i + 4));\nreturn parts.map((part) => ({ json: { text: JSON.stringify(part, null, 1) } }));"
+      }
+    },
+    {
+      "id": "81d40ea1-a803-4429-a066-63303047520f",
+      "name": "Proofread cards",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        2800,
+        360
+      ],
+      "parameters": {
+        "batching": {},
+        "promptType": "define",
+        "text": "=You are a precise copy editor whose first language is {{ $('Build context').first().json.lang === 'nl' ? 'Dutch' : 'British English' }}. Correct the text below and return the whole text, nothing else.\n\nFix only: spelling, typing errors, grammar, wrong word order, literal translations from English{{ $('Build context').first().json.lang === 'nl' ? ', and every English word that has a plain Dutch one (flow, range, handover, shift, scope, skills, feedback, part-time, checken)' : '' }}. Rewrite a sentence only when it is not natural language. Replace every long dash by a full stop and a new sentence, or by a comma when that reads better.\nThe title of each card must be a job title people really use in {{ $('Build context').first().json.lang === 'nl' ? 'Dutch' : 'British' }} job or volunteer listings and must fit the work in the overview. When a title is a word-for-word translation or does not fit the overview, write the usual title for that work instead (five words or fewer, no brackets). Leave good titles alone.\nKeep everything else exactly: meaning, facts, amounts, order, length, headings, ** marks, list dashes, numbering, the hidden <!--move:...--> comments, and the rating words Minimal, Moderate and High. Add nothing.\n\nTEXT\n{{ $json.text }}"
+      },
+      "onError": "continueRegularOutput",
+      "retryOnFail": true
+    },
+    {
+      "id": "8398efc4-cf6d-476a-b66f-26c0280c688f",
+      "name": "Model proofread cards",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        2800,
+        560
+      ],
+      "parameters": {
+        "model": "anthropic/claude-sonnet-4.6",
+        "options": {
+          "maxTokens": 3000
+        }
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "gGM2sOHB72WgN7UU",
+          "name": "OpenRouter account 2"
+        }
+      }
+    },
+    {
+      "id": "0eab1034-c9f8-4825-a1be-5d171627d5dc",
+      "name": "Proofread long text",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        1710,
+        -80
+      ],
+      "parameters": {
+        "batching": {},
+        "promptType": "define",
+        "text": "=You are a precise copy editor whose first language is {{ $('Build context').first().json.lang === 'nl' ? 'Dutch' : 'British English' }}. Correct the text below and return the whole text, nothing else.\n\nFix only: spelling, typing errors, grammar, wrong word order, literal translations from English{{ $('Build context').first().json.lang === 'nl' ? ', and every English word that has a plain Dutch one (flow, range, handover, shift, scope, skills, feedback, part-time, checken)' : '' }}. Rewrite a sentence only when it is not natural language. Replace every long dash by a full stop and a new sentence, or by a comma when that reads better.\nOne fact to check: when the text says how many years they did something (such as thirty years of leading people), write {{ $('Build context').first().json.lang === 'nl' ? '\"jarenlang\"' : '\"for many years\"' }} instead of the number, unless one single role below lasted exactly that long.\nKeep everything else exactly: meaning, facts, amounts, order, length, headings, ** marks and list dashes. Add nothing.\n\nROLES\n{{ $('Build context').first().json.roles }}\n\nTEXT\n{{ $json.text }}"
+      },
+      "onError": "continueRegularOutput",
+      "retryOnFail": true
+    },
+    {
+      "id": "3fe459da-f411-41f5-b73d-c6d38404c9dc",
+      "name": "Model proofread long",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        1710,
+        120
+      ],
+      "parameters": {
+        "model": "anthropic/claude-sonnet-4.6",
+        "options": {
+          "maxTokens": 3000
+        }
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "gGM2sOHB72WgN7UU",
+          "name": "OpenRouter account 2"
+        }
+      }
+    }
+  ],
+  "nodeGroups": [],
+  "activeVersion": {
+    "sameAsDraft": false,
+    "nodes": [
+      {
+        "id": "bc00f32d-3bde-416c-96ae-1bfb22fc693e",
+        "name": "Called by WF3P",
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "typeVersion": 1.1,
+        "position": [
+          0,
+          300
+        ],
+        "parameters": {
+          "inputSource": "passthrough"
+        }
+      },
+      {
+        "id": "16efd490-5c83-4cfe-a2e3-9f89cf0df4f8",
+        "name": "Read request",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          220,
+          300
+        ],
+        "parameters": {
+          "jsCode": "// Input: { report_id, mode: 'cards' | 'detail', dry_run, picks }\n// cards  = choose the directions and write the short cards (WF3P waits for this)\n// detail = write the long text per direction (runs in the background)\n// dry_run = write nothing to the database (tests)\nconst j = $input.first().json || {};\nconst b = j.body && typeof j.body === 'object' ? j.body : j;\nif (!b.report_id) throw new Error('WF3D: report_id is missing');\nreturn [{ json: {\n  report_id: String(b.report_id),\n  mode: b.mode === 'detail' ? 'detail' : 'cards',\n  dry_run: b.dry_run === true || b.dry_run === 'true',\n  picks: Array.isArray(b.picks) ? b.picks : []\n} }];"
+        }
+      },
+      {
+        "id": "594e2b75-1354-4ed0-a326-74cb4dd42b45",
+        "name": "Get report texts",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          440,
+          300
+        ],
+        "parameters": {
+          "url": "=https://pcoyafgsirrznhmdaiji.supabase.co/rest/v1/report_sections?report_id=eq.{{ $('Read request').first().json.report_id }}&section_type=in.(init_summary,approach,strengths,development,values)&select=report_id,section_type,content,language,metadata",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "supabaseApi",
+          "options": {}
+        },
+        "retryOnFail": true,
+        "credentials": {
+          "supabaseApi": {
+            "id": "jYr9UcuCbwO8Um80",
+            "name": "SB Cairnly (n8n cred)"
+          }
+        }
+      },
+      {
+        "id": "51bfc4d7-f7f2-4f18-9d07-5a0aabd21381",
+        "name": "Get considered titles",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          660,
+          300
+        ],
+        "parameters": {
+          "url": "=https://pcoyafgsirrznhmdaiji.supabase.co/rest/v1/enriched_jobs?report_id=eq.{{ $('Read request').first().json.report_id }}&select=career_title,alternate_titles",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "supabaseApi",
+          "options": {}
+        },
+        "executeOnce": true,
+        "retryOnFail": true,
+        "alwaysOutputData": true,
+        "credentials": {
+          "supabaseApi": {
+            "id": "jYr9UcuCbwO8Um80",
+            "name": "SB Cairnly (n8n cred)"
+          }
+        }
+      },
+      {
+        "id": "852f2384-d07d-4756-b877-7df23aa6464e",
+        "name": "Build context",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          880,
+          300
+        ],
+        "parameters": {
+          "jsCode": "// Everything the prompts need, in one place.\nconst NL = String.fromCharCode(10);\nconst req = $('Read request').first().json;\nconst rows = $('Get report texts').all().map((i) => i.json);\nconst init = rows.find((r) => r.section_type === 'init_summary');\nif (!init) throw new Error('WF3D: no fact sheet for this report');\nconst profile = ['approach', 'strengths', 'development', 'values']\n  .map((t) => (rows.find((r) => r.section_type === t) || {}).content).filter(Boolean).join(NL + '---' + NL);\n// Same source for the report language as WF3P: the profile sections.\nconst langRow = rows.find((r) => r.section_type !== 'init_summary') || init;\nconst lang = langRow.language === 'nl' ? 'nl' : 'en';\nconst roleRows = ((((init.metadata || {}).facts) || {}).roles || []).filter((r) => r && r.title);\nconst roles = roleRows.map((r) => '- ' + r.title + (r.organisation ? ' at ' + r.organisation : '') + (r.years ? ' (' + r.years + ')' : '')).join(NL) || 'See the fact sheet.';\nconst covered = $('Get considered titles').all().map((i) => i.json).filter((c) => c && c.career_title).map((c) => {\n  let alts = c.alternate_titles;\n  if (typeof alts === 'string') { try { alts = JSON.parse(alts); } catch (e) { alts = []; } }\n  if (!Array.isArray(alts)) alts = [];\n  return '- ' + c.career_title + (alts.length ? ' (also: ' + alts.join(', ') + ')' : '');\n}).join(NL);\nconst roleText = roleRows.map((r) => r.title).join(' ; ');\nconst road = /vrachtwagen|truck ?driver|lorry|hgv|buschauffeur|touringcar|taxi|bestelbus|koerier|courier|beroepschauffeur|rijinstructeur|driving instructor/i.test(roleText);\nconst writing_rules = [\n  '- Speak to the reader directly (\"you\", Dutch \"u\"). Warm, plain and honest. No cheerleading.',\n  '- Never use an em dash. Never use the pattern \"not X, but Y\" or \"X, no Y\" (Dutch: \"geen algoritme\"). No asides in italics.',\n  '- Never name an organisation, agency, brand, programme, register, job board or website, no abbreviation of one, and no local scheme or project name, even when the notes below do. Name the KIND of organisation instead.',\n  '- Never mention scores, checks, reviewers, candidates, the survey, question numbers, the profile, or that a direction is surprising or outside the box.',\n  '- Facts about the past: only what the fact sheet says. Never add years together or stretch a role: someone who led people from 2004 did not lead people for thirty years. No extra numbers, colleagues or stories. Write \"you said\" only before what they really said. Quotes stay exactly as they wrote them.',\n  '- Pay is always an estimate, always gross, one range for the hours they want. Never net amounts. If money is not the point for them, keep pay to one short remark.',\n  '- Never call a certificate, screening or course legally required, mandatory or required, and never write that it is not. Write that it is often asked and that they should ask the organisation. Only a protected profession is an exception.',\n  '- No legal, tax, benefit or pension claims. Say they should check that with an adviser.',\n  '- Never comment on their age or use age labels for them. Never write \"in your country\" and never print the broad region from the fact sheet.',\n  '- Never call the people they work with \"your partner\".',\n  '- The current year is ' + new Date().getFullYear() + '.'\n].join(NL);\nconst lang_rules = lang === 'nl' ? [\n  'Write everything in Dutch, formal u-form (u, uw; never je, jij, jouw). Plain Dutch, no English words in Dutch sentences. Write deeltijd, voltijd, ervaring, vaardigheden, oproepbaar, vast ritme, hoofdbegeleider, nagaan, dienst, meelopen, terugkoppeling and doorstroom; never part-time, skills, runnen, scope, on-call, freelance, steady, lead, checken, shift, schaduwen, feedback, flow, lairage or trauma-informed.',\n  'Before you answer, read every Dutch sentence once more for de/het, elk/elke, dit/deze and verb forms: elk bezoek, die regelmaat, in groot verdriet, u ziet, u vindt, u verliest, u geeft een briefing, vindt u, wordt u. No word-for-word translations from English. Amounts as €1.500. Lowercase u inside a sentence.',\n  'Titles: plain Dutch people would find in job or volunteer listings, singular, only the first word with a capital, no brackets, five words or fewer.',\n  'The AI impact rating word itself stays in English (Minimal, Moderate, High).'\n].join(NL) : 'Write in English (British spelling, amounts in EUR unless the fact sheet shows another country). Titles: real titles from job or volunteer listings, no brackets, five words or fewer.';\nreturn [{ json: { report_id: req.report_id, lang, facts: String(init.content || ''), profile, roles, covered: covered || '(none)', road,\n  licences: road ? 'a road vehicle, as named in their job titles' : 'no road licence shown; no driver training, driving exams or driving jobs',\n  year: new Date().getFullYear(), writing_rules, lang_rules } }];"
+        }
+      },
+      {
+        "id": "311ce390-79b5-4e2e-9500-80aed6b35833",
+        "name": "Long text only?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          1100,
+          300
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 2
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "id": "mode-detail",
+                "leftValue": "={{ $('Read request').first().json.mode }}",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                },
+                "rightValue": "detail"
+              }
+            ]
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "5b996a20-7ef4-4bf2-b68f-ce31f313a02f",
+        "name": "One item per direction",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1340,
+          0
+        ],
+        "parameters": {
+          "jsCode": "const picks = $('Read request').first().json.picks;\nreturn picks.map((p) => ({ json: { pick: p, card_title: p.card_title, order_number: p.order_number } }));"
+        }
+      },
+      {
+        "id": "62cc4fef-7550-4bdb-94db-95ff8e045420",
+        "name": "Write long text",
+        "type": "@n8n/n8n-nodes-langchain.chainLlm",
+        "typeVersion": 1.7,
+        "position": [
+          1560,
+          -80
+        ],
+        "parameters": {
+          "promptType": "define",
+          "batching": {},
+          "text": "=You are Cairnly. The reader has seen a short card about \"{{ $json.card_title }}\" and asked for more. Write only what they need to decide whether to try it: 300 to 380 words. Do not repeat what the direction is or why it fits; the card said that.\n\nThe corrections win over the proposal.\n\n# FORMAT (keep the headings exactly, no title, no introduction, no ending)\n{{ $('Build context').first().json.lang === 'nl' ? `**Wat u echt gaat doen**\nDrie punten met een vet label: een gewone week.\n\n**Hoe u er komt**\nDrie stappen met een vet label van een of twee woorden, zonder datums maar met de duur: wat u al meebrengt, wat nog ontbreekt en ongeveer kost, en de eerste echte plek.\n\n**Uw eerste test**\nEen proef binnen twee weken, hooguit een halve dag en vrijwel gratis. Zeg bij welke uitkomst u doorgaat en bij welke u stopt.\n\n**Wat u vooraf moet weten**\nTwee punten met een vet label, eigen aan deze persoon en deze richting. Verwerk elke vraag uit must_check als iets om vooraf te vragen.\n\n**De praktische kant**\n- **Geld:** een zin.\n- **Tijd:** een zin.\n- **Plek:** een zin.` : `**What you'll actually do**\nThree bullets with a bold label: a normal week.\n\n**How you get there**\nThree steps with a bold label of one or two words, no dates but with how long each takes: what they already bring, what is missing and roughly costs, and the first real place.\n\n**Your first test**\nOne trial within two weeks, at most half a day and almost free. Say which result means go on and which means stop.\n\n**What to know first**\nTwo bullets with a bold label, specific to this person and this direction. Work every must_check question in as something to ask beforehand.\n\n**The practical side**\n- **Money:** one sentence.\n- **Time:** one sentence.\n- **Place:** one sentence.` }}\nEvery bullet starts with \"- \". Test money, time and place against their own limits.\n\n# WRITING RULES\n{{ $('Build context').first().json.writing_rules }}\n\n# LANGUAGE\n{{ $('Build context').first().json.lang_rules }}\n\n# THE DIRECTION\n{{ JSON.stringify($json.pick, null, 1) }}\n\n# FACT SHEET\n{{ $('Build context').first().json.facts }}\n\n# ROLES THEY HAVE HELD\n{{ $('Build context').first().json.roles }}"
+        },
+        "retryOnFail": true,
+        "onError": "continueRegularOutput"
+      },
+      {
+        "id": "21256730-b747-4737-91d9-938a8aa87d99",
+        "name": "Model long text",
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          1560,
+          120
+        ],
+        "parameters": {
+          "model": "anthropic/claude-sonnet-4.6",
+          "options": {
+            "maxTokens": 3000
+          }
+        },
+        "credentials": {
+          "openRouterApi": {
+            "id": "gGM2sOHB72WgN7UU",
+            "name": "OpenRouter account 2"
+          }
+        }
+      },
+      {
+        "id": "1294d100-d4d8-4ca5-8109-20c3d48829cc",
+        "name": "Format long text",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1860,
+          -80
+        ],
+        "parameters": {
+          "jsCode": "// Same look as the other sections: h5 subheads, bold labels. An incomplete text is not stored; the card then simply has no button.\nconst NL = String.fromCharCode(10);\nconst ctx = $('Build context').first().json;\nconst HEADS = ctx.lang === 'nl' ? ['Wat u echt gaat doen', 'Hoe u er komt', 'Uw eerste test', 'Wat u vooraf moet weten', 'De praktische kant'] : [\"What you'll actually do\", 'How you get there', 'Your first test', 'What to know first', 'The practical side'];\nconst items = $('One item per direction').all();\nconst out = [];\n$input.all().forEach((it, i) => {\n  const src = items[i].json;\n  let t = String(it.json.text || '').split(String.fromCharCode(8217)).join(\"'\").split(String.fromCharCode(8212)).join(',').trim();\n  const missing = HEADS.filter((h) => !t.includes('**' + h + '**'));\n  if (missing.length) return;\n  t = t.slice(t.indexOf('**' + HEADS[0] + '**'));\n  HEADS.forEach((h) => { t = t.replace('**' + h + '**', '<h5>' + h + '</h5>' + NL); });\n  t = t.replace(/[*][*](.+?)[*][*]/g, '<strong>$1</strong>')\n    .split(NL).filter((line) => !/^ *-{3,} *$/.test(line)).join(NL).replace(/\\n{3,}/g, NL + NL).trim();\n  out.push({ json: { report_id: ctx.report_id, section_type: 'outside_box_detail', title: '<h3><strong>' + src.card_title + '</strong></h3>', content: t, order_number: src.order_number, language: ctx.lang, metadata: { for_title: src.card_title } } });\n});\nreturn out;"
+        }
+      },
+      {
+        "id": "3ecfea7d-4892-4837-b2fb-4866ba4a6302",
+        "name": "Test run?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          2080,
+          -80
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 2
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "id": "dry-run",
+                "leftValue": "={{ $('Read request').first().json.dry_run }}",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                },
+                "rightValue": ""
+              }
+            ]
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "5c6684f3-1f5b-440a-8add-683eee3af5f5",
+        "name": "Return text, store nothing",
+        "type": "n8n-nodes-base.noOp",
+        "typeVersion": 1,
+        "position": [
+          2320,
+          -180
+        ],
+        "parameters": {}
+      },
+      {
+        "id": "5cbcc45a-e92f-4aa0-8120-96d6dc264c23",
+        "name": "Store long text",
+        "type": "n8n-nodes-base.supabase",
+        "typeVersion": 1,
+        "position": [
+          2320,
+          0
+        ],
+        "parameters": {
+          "tableId": "report_sections",
+          "dataToSend": "autoMapInputData"
+        },
+        "retryOnFail": true,
+        "credentials": {
+          "supabaseApi": {
+            "id": "jYr9UcuCbwO8Um80",
+            "name": "SB Cairnly (n8n cred)"
+          }
+        }
+      },
+      {
+        "id": "805a5bae-e431-4a5a-96b0-2b7cd5eb293e",
+        "name": "Start round",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1340,
+          460
+        ],
+        "parameters": {
+          "jsCode": "// Round 1 starts empty. Round 2 gets the survivors of round 1 and the reasons why the others fell off.\nif ($runIndex === 0) return [{ json: { round: 1, pool: [], second_round: '' } }];\nconst p = $input.first().json;\nconst NL = String.fromCharCode(10);\nreturn [{ json: { round: p.round + 1, pool: p.pool, second_round: [\n  '# SECOND ROUND',\n  'A strict reviewer checked an earlier list and too few directions survived. Give 16 NEW directions that would survive. Do not repeat these titles or near-copies of them:',\n  p.notes,\n  'Before you think about how surprising a direction is, make sure it meets every limit: money, hours, place, fixed days, and nothing they are glad to leave behind as more than a small part of the week. Stay honest: do not raise pay or shorten routes to make a direction fit.'\n].join(NL) } }];"
+        }
+      },
+      {
+        "id": "d9a62597-adec-40b0-b295-03bcd20ca954",
+        "name": "Think of 10 candidates",
+        "type": "@n8n/n8n-nodes-langchain.chainLlm",
+        "typeVersion": 1.7,
+        "position": [
+          1560,
+          460
+        ],
+        "parameters": {
+          "promptType": "define",
+          "batching": {},
+          "text": "=You find surprising directions for one person at, near or past the end of a long working life. They may not need a job; they need a reason and a shape for their week. Directions can be paid work, freelance, a small business, volunteering with substance, teaching, craft, hands-on work, or an appointed role.\n\nThis person said they hope to find options they had not thought of. Give 16 candidates. A separate strict reviewer picks the best 2 or 3 and rejects anything that is the old function somewhere else, so spread out: at least 12 clearly different worlds, no two variations of one idea.\n\n# WHAT MAKES A GOOD CANDIDATE\n- A NEW WORLD. A field, community or setting that no role, board seat, committee, club or volunteer post in their history touches.\n- NEW DAILY WORK. The same function for another client group or sector is not new. Someone who planned and supervised gets no planner, coordinator, supervisor, team leader or shift lead somewhere else, but for example hands-on or public-facing work where calm and order matter. Someone who advised on money gets no valuing, assessing, arbitrating, reviewing figures, treasurer post or advice on money, for whoever it may be. Their own contact would have to say \"I would never have thought of that, but yes\".\n- NOT THE SAFE MOVE. No consulting, advisory, interim, board, mediation, mentoring or coaching version of their past work, no old job under a new label, and nothing that matches or echoes the already considered titles below (including the \"also\" titles).\n- SERVES WHAT MATTERS MOST TO THEM NOW, who they want to be useful to, and how they like to work with people (alone, one to one, in a group). At least 8 of the 16 are directly useful to people they say they care about.\n- BUILT ON THEIR OWN EVIDENCE, in this order: when they felt most useful, what they loved about their work, an audience they want to serve that the considered titles do not serve yet, details in their role texts. What they carry over is a QUALITY (calm, precision, solving puzzles, explaining, patience, a sharp eye), not their old task list. Use a hobby only when they mention it. Never one anecdote turned into a job.\n- NOT THEIR OWN IDEA. If they named an idea, leave it out; it is handled elsewhere.\n- WORTHY OF THEIR EXPERIENCE. They should feel seen, never insulted. No greeter, badge-scanning, cleaning or keep-them-busy roles, no slaughter or meat processing, nothing most people would be shocked to be offered. Skilled hands-on work is worthy.\n- A REAL TITLE that exists in job or volunteer listings where they live, five words or fewer, no brackets, no organisation names. Do not weld words together. Prefer roles that exist in almost every region over rare ones; rare, project-based or irregular roles are usually rejected.\n- WITHIN THEIR LIMITS: hours, fixed days, travel, place, whether it needs to pay, energy, and everything they are glad to leave behind. If they need income, unpaid roles are out. No route longer than about a year of learning next to normal life.\n- A REALISTIC WAY IN. No volunteer role at a court or public authority unless such bodies really recruit volunteers for it. No examiner or instructor role for a licence they do not hold. No care coordinator role without a care background.\n- Drop anything where AI already does most of the work.\n- Never name an organisation, agency, company, website, job board or town anywhere in your answer. Write the kind of organisation.\n\n{{ $json.second_round }}\n\n# FACT SHEET\n{{ $('Build context').first().json.facts }}\n\n# PERSONALITY PROFILE\n{{ $('Build context').first().json.profile }}\n\n# ROLES THEY HAVE HELD\n{{ $('Build context').first().json.roles }}\nLicences: {{ $('Build context').first().json.licences }}\n\n# ALREADY CONSIDERED TITLES\n{{ $('Build context').first().json.covered }}\n\n# OUTPUT, IN TWO PARTS\nPART 1, a plan of at most 200 words in short notes, without square brackets:\n- Old function: one line.\n- Title words that would betray the old function: six to ten words. None of them may appear in your titles.\n- Three qualities they carry over, each with the fact it rests on.\n- Money: needed or not, and the lowest gross amount that would do.\n- Twenty worlds far from their history. Strike the ones that break a limit.\nPART 2, a JSON array of 16 objects made from the worlds that are left, in English, no double quotes inside values, each value at most 18 words:\n[{\"n\":1,\"title\":\"\",\"world\":\"2-4 words\",\"what_it_is\":\"\",\"evidence\":\"the exact answer or fact it is built on\",\"bridge\":\"why their experience makes them unusually useful there\",\"route_in\":\"how people really get in from this background\",\"learning_time\":\"\",\"pay_estimate\":\"gross, for the hours they want\",\"biggest_doubt\":\"\"}]\nWrite nothing between the parts and nothing after the array. Do not check the candidates one by one: the reviewer does that."
+        },
+        "retryOnFail": true,
+        "onError": "continueRegularOutput"
+      },
+      {
+        "id": "d6306450-6dfb-4a53-81f7-cb67704f8ae0",
+        "name": "Model candidates",
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          1560,
+          680
+        ],
+        "parameters": {
+          "model": "anthropic/claude-sonnet-4.6",
+          "options": {
+            "maxTokens": 9000
+          }
+        },
+        "credentials": {
+          "openRouterApi": {
+            "id": "gGM2sOHB72WgN7UU",
+            "name": "OpenRouter account 2"
+          }
+        }
+      },
+      {
+        "id": "b42665af-5cb5-4dd6-8720-5ce889486291",
+        "name": "Strict review",
+        "type": "@n8n/n8n-nodes-langchain.chainLlm",
+        "typeVersion": 1.7,
+        "position": [
+          1860,
+          460
+        ],
+        "parameters": {
+          "promptType": "define",
+          "batching": {},
+          "text": "=You are a sceptical career adviser. Another adviser proposed surprising directions for one person at the end of a long working life. You did not write them. Check every one strictly. You do not choose; a fixed rule does that afterwards.\n\n# HARD CHECKS\nGive each check a verdict (pass, doubt or fail) and a \"why\" with the number or fact it rests on, at most 20 words.\n- pay: does it bring what they said about money? Work out the realistic gross pay for the hours they want. If extra income matters and it pays nothing or close to nothing = fail. If the income is uncertain or slow = doubt. If money is not the point = pass.\n- step: time, study and cost until the first real start. More than about a year, or a qualification they lack and cannot get within it = fail.\n- avoid: compare the daily work with every item they are glad to leave behind, their fixed days, travel limit and health or energy remarks. If an item is more than a small part of a normal week = fail. If it depends on the organisation = doubt.\n- real_place: is this a real title with enough real posts, customers or volunteer places near them for the hours they want? Exists only on paper or a few hours a year = fail.\n- top_wants: compare with what they say matters most and with who they want to be useful to. Clearly against one of these = fail. Partly = doubt.\n- new_world: fail when a role or organisation in their history touches this world AND the kind of work is similar, when it is an old role under a new name, or when it matches or echoes an already considered title. Also fail when it is their old function (planning, coordinating, supervising, advising, selling, and so on) moved to another sector: a former colleague would say \"of course\". Doubt when the field is familiar but the work is truly new.\nDo not soften a check to keep enough candidates.\n\n# SCORES (for every candidate, also failed ones; do not subtract for doubts, that happens later)\n- new (0-30): 25-30 = new world and new daily work; 20-24 = new world, the daily work borrows one part of an old role; under 20 = mostly the old function; under 10 = near-copy.\n- fit (0-40): built on real evidence in the fact sheet.\n- reachable (0-30): a real title with real openings and a believable way in from this background.\n- ai_impact: Minimal, Moderate, High, Severe or Critical.\n- world: two or three words; use the same words for candidates in the same world.\n- setting: exactly one word from this list, by where the work happens and who it is for: care (illness, dementia, dying, grief), justice, newcomers, education, culture, nature, animals, craft, food, trade, technical, safety, transport, tourism, sport, government, ceremony, other.\n- corrections: correct any wrong claim about route, qualifications or pay, at most 40 words. Do not trust the proposer. Leave the law out of it: a certificate, screening or course that employers ask for is \"often asked\". Only a protected profession is an exception.\n- must_check: for every doubt, one short question the person can ask before starting. Empty list when there is no doubt.\nNever name an organisation, agency, company, website, job board or town anywhere in your answer. Write the kind of organisation.\n\n# OUTPUT\nOnly JSON, no double quotes inside values:\n{\"reviews\":[{\"n\":1,\"title\":\"\",\"pay\":{\"verdict\":\"\",\"why\":\"\"},\"step\":{\"verdict\":\"\",\"why\":\"\"},\"avoid\":{\"verdict\":\"\",\"why\":\"\"},\"real_place\":{\"verdict\":\"\",\"why\":\"\"},\"top_wants\":{\"verdict\":\"\",\"why\":\"\"},\"new_world\":{\"verdict\":\"\",\"why\":\"\"},\"new\":0,\"fit\":0,\"reachable\":0,\"ai_impact\":\"\",\"world\":\"\",\"setting\":\"\",\"corrections\":\"\",\"must_check\":[]}]}\n\n# FACT SHEET\n{{ $('Build context').first().json.facts }}\n\n# ROLES THEY HAVE HELD\n{{ $('Build context').first().json.roles }}\nLicences: {{ $('Build context').first().json.licences }}\n\n# ALREADY CONSIDERED TITLES\n{{ $('Build context').first().json.covered }}\n\n# CANDIDATES\n{{ $json.text }}"
+        },
+        "retryOnFail": true,
+        "onError": "continueRegularOutput"
+      },
+      {
+        "id": "d436146f-2994-4ffc-9d27-511fd8d0f026",
+        "name": "Model review",
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          1860,
+          680
+        ],
+        "parameters": {
+          "model": "anthropic/claude-sonnet-4.6",
+          "options": {
+            "maxTokens": 9000
+          }
+        },
+        "credentials": {
+          "openRouterApi": {
+            "id": "gGM2sOHB72WgN7UU",
+            "name": "OpenRouter account 2"
+          }
+        }
+      },
+      {
+        "id": "4009095c-032f-4e48-a9fc-567e28458e45",
+        "name": "Apply fixed rule",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          2160,
+          460
+        ],
+        "parameters": {
+          "jsCode": "// The model checks, this code decides. Rule: any fail or more than 2 doubts removes a candidate;\n// total = new + fit + reachable - 5 per doubt; needs new >= 20 and total >= 60; no Severe/Critical AI impact; max 3.\n// One pick per setting (care, justice, nature...), so nobody gets three hospice-like cards.\n// Only when that leaves fewer than 2, a second one from the same setting may fill the gap.\nconst NL = String.fromCharCode(10);\nconst CHECKS = ['pay', 'step', 'avoid', 'real_place', 'top_wants', 'new_world'];\n// Finds the JSON even when the model wrote loose text (with brackets) before it.\nconst grab = (t, start, close) => { const s = String(t || ''); const a = s.search(start), b = s.lastIndexOf(close); if (a < 0 || b <= a) return null; try { return JSON.parse(s.slice(a, b + 1)); } catch (e) { return null; } };\nconst round = $('Start round').first(0, $runIndex).json;\nconst proposals = grab($('Think of 10 candidates').first(0, $runIndex).json.text, /\\[\\s*\\{/, ']') || [];\nconst reviews = $input.all().flatMap((i) => (grab(i.json.text, /\\{\\s*\"reviews\"/, '}') || {}).reviews || []);\nconst verdict = (r, k) => { const v = String(((r || {})[k] || {}).verdict || '').toLowerCase().trim(); return v === 'pass' || v === 'doubt' ? v : 'fail'; };\nconst ROAD = /vrachtwagen|chauffeur|rijexam|rijinstruct|rijschool|code 95|truck ?driver|lorry|hgv|driving (exam|instruct|test|school)|driver (training|trainer|assessor)|bus driver/i;\nconst hasRoad = $('Build context').first().json.road;\n// Two worlds count as the same when they share a telling word.\nconst DULL = ['services', 'service', 'sector', 'world', 'community', 'public', 'local', 'work', 'support', 'people'];\nconst words = (w) => String(w || '').toLowerCase().split(/[^a-z]+/).filter((x) => x.length > 4 && !DULL.includes(x));\nconst sameWorld = (a, b) => a.world === b.world || words(a.world).some((x) => words(b.world).includes(x));\nconst sameSetting = (a, b) => !!a.setting && a.setting !== 'other' && a.setting === b.setting;\nconst notes = [];\nconst fresh = [];\nfor (const r of reviews) {\n  const proposal = proposals.find((p) => Number(p.n) === Number(r.n)) || proposals.find((p) => p.title === r.title);\n  if (!proposal) continue;\n  const v = CHECKS.map((k) => verdict(r, k));\n  const doubts = v.filter((x) => x === 'doubt').length;\n  const total = (Number(r.new) || 0) + (Number(r.fit) || 0) + (Number(r.reachable) || 0) - 5 * doubts;\n  const why = CHECKS.filter((k, i) => v[i] !== 'pass').map((k) => k + ': ' + ((r[k] || {}).why || 'no verdict')).join('; ');\n  const ok = !v.includes('fail') && doubts <= 2 && Number(r.new) >= 20 && total >= 60\n    && ['Minimal', 'Moderate', 'High'].includes(String(r.ai_impact || '').trim()) && (hasRoad || !ROAD.test(proposal.title));\n  notes.push('- ' + proposal.title + ': ' + (ok ? 'already kept, do not repeat' : (why || 'not surprising or not strong enough')));\n  if (ok) fresh.push({ title: proposal.title, world: String(r.world || proposal.world || '').toLowerCase().trim(), setting: String(r.setting || '').toLowerCase().trim(), total, doubts, new: r.new, fit: r.fit, reachable: r.reachable,\n    ai_impact: r.ai_impact, corrections: r.corrections || '', must_check: Array.isArray(r.must_check) ? r.must_check : [], checks: Object.fromEntries(CHECKS.map((k) => [k, r[k]])), proposal });\n}\nconst pool = round.pool.concat(fresh).sort((a, b) => b.total - a.total);\nconst picks = [];\nconst fill = (max, clash) => { for (const c of pool) {\n  if (picks.length >= max) break;\n  if (picks.some((p) => clash(p, c) || p.title.toLowerCase() === c.title.toLowerCase())) continue;\n  picks.push(c);\n} };\nfill(3, (p, c) => sameWorld(p, c) || sameSetting(p, c));\nif (picks.length < 2) fill(2, sameWorld);\nreturn [{ json: { round: round.round, pool, picks, pick_count: picks.length, enough: picks.length >= 2, again: picks.length < 2 && round.round < 2, reviewed: reviews.length, notes: notes.join(NL) || '- (the earlier list could not be read)' } }];"
+        }
+      },
+      {
+        "id": "de1d912e-b1a8-4a4b-9ed7-8618d1454f18",
+        "name": "Two or more left?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          2380,
+          460
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 2
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "id": "enough-picks",
+                "leftValue": "={{ $json.enough }}",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                },
+                "rightValue": ""
+              }
+            ]
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "7e315ba9-9639-4cef-ab29-ddfa1aa176ea",
+        "name": "Write short cards",
+        "type": "@n8n/n8n-nodes-langchain.chainLlm",
+        "typeVersion": 1.7,
+        "position": [
+          2640,
+          360
+        ],
+        "parameters": {
+          "promptType": "define",
+          "batching": {},
+          "text": "=You are Cairnly. Write {{ $json.pick_count }} short cards for someone who hoped to find options they had not thought of. Readers find our texts long, so every card is short: 90 to 115 words in total, headings included. One fact per sentence, no summing up. A longer text is written separately; do not mention it.\n\nThe directions are settled. Keep their order. The corrections win over the proposal.\n\n# FORMAT for each card (keep the headings exactly, start directly with \"1.\", no divider lines)\n{{ $('Build context').first().json.lang === 'nl' ? `1. Titel\n\n**Overzicht**\nEen of twee korte zinnen die een leek begrijpt.\n\n**Waarom dit bij u past**\nTwee zinnen: de brug vanuit een concreet feit van deze persoon, en wat er nieuw aan is.\n\n**Let op:** een zin met het belangrijkste dat kan tegenvallen voor juist deze persoon.\n\n**Werkvorm en realiteit**\nEen zin: in loondienst, als zelfstandige, eigen bedrijf, vrijwilliger of benoemd, en hoe iemand er echt binnenkomt.\n\n**AI-impact op deze rol**\nMinimal, Moderate of High, dan een punt, dan een korte zin waarom.\n\n<!--move:Reframe-->` : `1. Title\n\n**Overview**\nOne or two short sentences a layperson understands.\n\n**Why this might be a fit**\nTwo sentences: the bridge from one concrete fact about this person, and what is new about it.\n\n**Heads-up:** one sentence with the main thing that could disappoint this person in particular.\n\n**Path Type & Reality**\nOne sentence: employee, freelance, own business, volunteer or appointed, and how people really get in.\n\n**AI Impact on this role**\nMinimal, Moderate or High, then a full stop, then one short sentence why.\n\n<!--move:Reframe-->` }}\n\nThe last line of each card is that hidden comment with ONE of: Ready now, Reframe, Upskill, Retrain. Use the AI impact rating given for each direction.\n\n# WRITING RULES\n{{ $('Build context').first().json.writing_rules }}\n\n# LANGUAGE\n{{ $('Build context').first().json.lang_rules }}\n\n# THE DIRECTIONS\n{{ JSON.stringify($json.picks, null, 1) }}\n\n# FACT SHEET\n{{ $('Build context').first().json.facts }}\n\n# ROLES THEY HAVE HELD\n{{ $('Build context').first().json.roles }}"
+        },
+        "retryOnFail": true,
+        "onError": "continueRegularOutput"
+      },
+      {
+        "id": "6e5083bb-206e-4b6a-9d16-71f177a61eee",
+        "name": "Model cards",
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          2640,
+          560
+        ],
+        "parameters": {
+          "model": "anthropic/claude-sonnet-4.6",
+          "options": {
+            "maxTokens": 3000
+          }
+        },
+        "credentials": {
+          "openRouterApi": {
+            "id": "gGM2sOHB72WgN7UU",
+            "name": "OpenRouter account 2"
+          }
+        }
+      },
+      {
+        "id": "c0b60865-9241-43ec-a8a9-70c301eb8e7e",
+        "name": "Check cards",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          2940,
+          360
+        ],
+        "parameters": {
+          "jsCode": "// The cards must fit what WF3P (Parse OOB) expects. Anything odd: ok = false and WF3P uses its normal route.\nconst NL = String.fromCharCode(10);\nconst lang = $('Build context').first().json.lang;\nconst req = $('Read request').first().json;\nconst picks = $('Apply fixed rule').last().json.picks;\nconst HEADS = lang === 'nl' ? ['Overzicht', 'Waarom dit bij u past', 'Werkvorm en realiteit', 'AI-impact op deze rol'] : ['Overview', 'Why this might be a fit', 'Path Type & Reality', 'AI Impact on this role'];\nconst raw = String($input.first().json.text || '').split(String.fromCharCode(8212)).join(',')\n  .split(NL).filter((line) => !/^ *-{3,} *$/.test(line)).join(NL).trim();\nconst MOVE = /<!--move:(Ready now|Reframe|Upskill|Retrain)-->/;\n// Put the four blocks in the fixed order; the model sometimes swaps them.\nconst inOrder = (card) => {\n  const at = HEADS.map((h) => card.indexOf('**' + h + '**'));\n  if (at.some((i) => i < 0)) return card;\n  const move = (card.match(MOVE) || [''])[0];\n  const body = card.replace(MOVE, '').trimEnd();\n  const starts = at.slice().sort((a, b) => a - b);\n  const block = (i) => { const next = starts.find((s) => s > i); return body.slice(i, next === undefined ? undefined : next).trim(); };\n  return [body.slice(0, starts[0]).trim(), ...at.map(block), move].filter(Boolean).join(NL + NL);\n};\nconst cards = raw.split(/(?=^[0-9]+[.] +)/m).map((s) => s.trim()).filter((s) => /^[0-9]+[.] +/.test(s)).map(inOrder);\nconst text = cards.join(NL + NL);\nconst problems = [];\nif (cards.length !== picks.length) problems.push('expected ' + picks.length + ' cards, got ' + cards.length);\nconst titles = cards.map((c) => c.split(NL)[0].replace(/^[0-9]+[.] +/, '').replace(/[*]/g, '').trim());\ncards.forEach((c, i) => {\n  HEADS.forEach((h) => { if (!c.includes(h)) problems.push('card ' + (i + 1) + ' misses ' + h); });\n  if (!MOVE.test(c)) problems.push('card ' + (i + 1) + ' misses the move rating');\n  if (!titles[i]) problems.push('card ' + (i + 1) + ' has no title');\n});\nconst ok = problems.length === 0;\nreturn [{ json: { ok, text: ok ? text : '', titles, problems, report_id: req.report_id, dry_run: req.dry_run, mode: 'detail',\n  words: cards.map((c) => c.replace(/<!--.*?-->/g, '').split(/\\s+/).filter(Boolean).length),\n  picks: picks.map((p, i) => ({ ...p, card_title: titles[i] || p.title, order_number: i + 1 })) } }];"
+        }
+      },
+      {
+        "id": "42b91839-a656-4fee-87f6-122f25f5bbb7",
+        "name": "Cards usable?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          3160,
+          360
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 2
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "id": "cards-ok",
+                "leftValue": "={{ $json.ok }}",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                },
+                "rightValue": ""
+              }
+            ]
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "a0532abb-00e9-413c-bb12-5b854fa9d546",
+        "name": "Start long text (no wait)",
+        "type": "n8n-nodes-base.executeWorkflow",
+        "typeVersion": 1.2,
+        "position": [
+          3380,
+          260
+        ],
+        "parameters": {
+          "source": "database",
+          "mode": "once",
+          "workflowId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "={{ $workflow.id }}"
+          },
+          "options": {
+            "waitForSubWorkflow": "={{ $json.dry_run }}"
+          }
+        },
+        "onError": "continueRegularOutput"
+      },
+      {
+        "id": "e4bebb8b-0c41-413c-bd7c-2f0be013c6d7",
+        "name": "Return result",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          3620,
+          460
+        ],
+        "parameters": {
+          "jsCode": "// What WF3P gets back. ok = false always means: use the normal outside-the-box route.\nconst rule = $('Apply fixed rule').last().json;\nif (!$('Check cards').isExecuted) return [{ json: { ok: false, reason: 'fewer than 2 directions passed the checks', picks: rule.picks.length, rounds: rule.round, notes: rule.notes } }];\nconst c = $('Check cards').first().json;\nconst out = { ok: c.ok, text: c.text, titles: c.titles, words: c.words, problems: c.problems, rounds: rule.round };\nif (c.dry_run) { out.notes = rule.notes; out.picks = c.picks; out.details = $('Start long text (no wait)').isExecuted ? $('Start long text (no wait)').all().map((i) => i.json) : []; }\nreturn [{ json: out }];"
+        }
+      },
+      {
+        "id": "ce930c16-5fd6-4392-a05b-8b84d3b983e4",
+        "name": "Second round allowed?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          2600,
+          760
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 2
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "id": "second-round",
+                "leftValue": "={{ $json.again }}",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                },
+                "rightValue": ""
+              }
+            ]
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "d88c9d22-c673-468a-b340-73e6903f2004",
+        "name": "Split for review",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1720,
+          460
+        ],
+        "parameters": {
+          "jsCode": "// Groups of at most 4 are reviewed at the same time, so 16 candidates take no longer than 4.\n// The model writes a short plan first, so look for the start of the real list: a [ directly followed by {.\nconst s = String($input.first().json.text || '');\nlet list = [];\ntry { list = JSON.parse(s.slice(s.search(/\\[\\s*\\{/), s.lastIndexOf(']') + 1)); } catch (e) { list = []; }\nif (list.length < 5) return [{ json: { text: s } }];\nconst parts = [];\nfor (let i = 0; i < list.length; i += 4) parts.push(list.slice(i, i + 4));\nreturn parts.map((part) => ({ json: { text: JSON.stringify(part, null, 1) } }));"
+        }
+      }
+    ],
+    "connections": {
+      "Called by WF3P": {
+        "main": [
+          [
+            {
+              "node": "Read request",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Read request": {
+        "main": [
+          [
+            {
+              "node": "Get report texts",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get report texts": {
+        "main": [
+          [
+            {
+              "node": "Get considered titles",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get considered titles": {
+        "main": [
+          [
+            {
+              "node": "Build context",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Build context": {
+        "main": [
+          [
+            {
+              "node": "Long text only?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Long text only?": {
+        "main": [
+          [
+            {
+              "node": "One item per direction",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Start round",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "One item per direction": {
+        "main": [
+          [
+            {
+              "node": "Write long text",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Write long text": {
+        "main": [
+          [
+            {
+              "node": "Format long text",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Model long text": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Write long text",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Format long text": {
+        "main": [
+          [
+            {
+              "node": "Test run?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Test run?": {
+        "main": [
+          [
+            {
+              "node": "Return text, store nothing",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Store long text",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Start round": {
+        "main": [
+          [
+            {
+              "node": "Think of 10 candidates",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Model candidates": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Think of 10 candidates",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Strict review": {
+        "main": [
+          [
+            {
+              "node": "Apply fixed rule",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Model review": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Strict review",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Apply fixed rule": {
+        "main": [
+          [
+            {
+              "node": "Two or more left?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Two or more left?": {
+        "main": [
+          [
+            {
+              "node": "Write short cards",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Second round allowed?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Write short cards": {
+        "main": [
+          [
+            {
+              "node": "Check cards",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Model cards": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Write short cards",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Check cards": {
+        "main": [
+          [
+            {
+              "node": "Cards usable?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Cards usable?": {
+        "main": [
+          [
+            {
+              "node": "Start long text (no wait)",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Return result",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Start long text (no wait)": {
+        "main": [
+          [
+            {
+              "node": "Return result",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Second round allowed?": {
+        "main": [
+          [
+            {
+              "node": "Start round",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Return result",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Think of 10 candidates": {
+        "main": [
+          [
+            {
+              "node": "Split for review",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Split for review": {
+        "main": [
+          [
+            {
+              "node": "Strict review",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": []
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}
