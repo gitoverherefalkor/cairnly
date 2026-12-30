@@ -24,6 +24,13 @@ export const DEFAULT_DESCRIPTION =
 // with the brand overlay, rendered via headless browser — not the raw logo.
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-card.jpg`;
 
+/** Language versions of the homepage. Mirrors HOME_ALTERNATES in scripts/seo-routes.mjs. */
+export const HOME_ALTERNATES = [
+  { hreflang: 'en', path: '/' },
+  { hreflang: 'nl', path: '/?lang=nl' },
+  { hreflang: 'x-default', path: '/' },
+];
+
 /** Build an absolute canonical URL from a route path (e.g. "/journal"). */
 export function canonical(path = '/'): string {
   if (!path || path === '/') return `${SITE_URL}/`;
