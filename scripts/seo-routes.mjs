@@ -80,6 +80,13 @@ const ENCORE_ALTERNATES = [
   { hreflang: 'x-default', path: '/encore' },
 ];
 
+/** hreflang set for the homepage (English default, Dutch via ?lang=nl). */
+const HOME_ALTERNATES = [
+  { hreflang: 'en', path: '/' },
+  { hreflang: 'nl', path: '/?lang=nl' },
+  { hreflang: 'x-default', path: '/' },
+];
+
 const STATIC_ROUTES = [
   {
     path: '/',
@@ -88,6 +95,19 @@ const STATIC_ROUTES = [
     changefreq: 'weekly',
     priority: '1.0',
     jsonLd: [organizationSchema, websiteSchema],
+    alternates: HOME_ALTERNATES,
+    // This one file is also served for /?lang=nl, whose canonical differs. A
+    // static canonical to "/" would tell Google to drop the Dutch version, so
+    // <Seo> alone sets it once the page renders.
+    noStaticCanonical: true,
+  },
+  {
+    // Dutch homepage: sitemap entry only, same as /encore?lang=nl below.
+    path: '/?lang=nl',
+    changefreq: 'weekly',
+    priority: '0.9',
+    alternates: HOME_ALTERNATES,
+    sitemapOnly: true,
   },
   {
     path: '/journal',

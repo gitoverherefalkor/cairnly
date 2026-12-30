@@ -1,4 +1,8 @@
 {
+  "seo": {
+    "title": "Carrièreswitch? Vind werk dat bij je past | Cairnly",
+    "description": "Welk werk past bij je? Cairnly vertaalt je persoonlijkheid, vaardigheden en doelen naar concrete beroepen, met een AI-loopbaancoach om alles te bespreken."
+  },
   "hero": {
     "eyebrow": "01 · De vraag",
     "titleA": "Carrière switch?",
@@ -301,6 +305,12 @@
       "Rol zien zitten? Vind actuele vacatures met onze LinkedIn-vacaturezoeker.",
       "De baan gevonden? Land 'm met onze cv-optimalisator en persoonlijke motivatiebrief-hulp."
     ]
+  },
+  "outdoorBand": {
+    "eyebrow": "Verder kijken dan kantoor",
+    "title": "Misschien zit je straks niet meer achter een bureau.",
+    "body": "Ook met een hbo- of wo-diploma kun je buiten werken, bijvoorbeeld als ecoloog, hydroloog of uitvoerder in de bouw. Op Buitenbanen.nl, van dezelfde maker als Cairnly, lees je wat je doet, wat je verdient en hoe groot de overstap is.",
+    "cta": "Bekijk Buitenbanen.nl"
   },
   "employersBand": {
     "eyebrow": "Voor werkgevers",

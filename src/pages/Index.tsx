@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import './../components/landing/landing.css';
 import LandingNav from '@/components/landing/LandingNav';
 import Hero from '@/components/landing/Hero';
@@ -11,6 +12,7 @@ import Testimonial from '@/components/landing/Testimonial';
 import EmployersBand from '@/components/landing/EmployersBand';
 import PricingSection from '@/components/landing/PricingSection';
 import WhyWeBuiltThis from '@/components/landing/WhyWeBuiltThis';
+import OutdoorBand from '@/components/landing/OutdoorBand';
 import FAQ from '@/components/landing/FAQ';
 import FinalCTA from '@/components/landing/FinalCTA';
 import LandingFooter from '@/components/landing/LandingFooter';
@@ -19,7 +21,7 @@ import { IntentProvider } from '@/contexts/IntentContext';
 import { IntakeChatProvider } from '@/components/landing/intake/IntakeChatContext';
 import { HeroPersonaProvider } from '@/components/landing/demo/HeroPersonaContext';
 import Seo from '@/components/Seo';
-import { organizationSchema, websiteSchema } from '@/lib/seo';
+import { HOME_ALTERNATES, organizationSchema, websiteSchema } from '@/lib/seo';
 
 /**
  * Cairnly homepage (v3) — an editorial, cairn-as-way-marker landing page.
@@ -42,6 +44,8 @@ import { organizationSchema, websiteSchema } from '@/lib/seo';
  *               their price (2026-10-15)
  *   WhyWeBuilt  the founder story, which supports the price rather than
  *               trailing behind it
+ *   OutdoorBand Dutch visitors only: one link to sister site buitenbanen.nl.
+ *               Below the price on purpose, so it doesn't send people away early
  *   FAQ         last objections
  *   FinalCTA    close
  *
@@ -50,11 +54,23 @@ import { organizationSchema, websiteSchema } from '@/lib/seo';
  * table's closing line 40px below it; and CoachCards, whose content was
  * folded into Methodology on 2026-09-16 so one argument lives in one section.
  */
-const Index: React.FC = () => (
+const Index: React.FC = () => {
+  // Dutch lives at /?lang=nl (see i18n.ts). Each language is its own canonical
+  // URL, linked via hreflang, so Google can list the Dutch homepage too.
+  const { t, i18n } = useTranslation('landing');
+  const isDutch = (i18n.resolvedLanguage || i18n.language || 'en').startsWith('nl');
+  return (
   <IntentProvider>
   <IntakeChatProvider>
   <HeroPersonaProvider>
-  <Seo path="/" jsonLd={[organizationSchema, websiteSchema]} />
+  <Seo
+    title={t('seo.title')}
+    description={t('seo.description')}
+    path={isDutch ? '/?lang=nl' : '/'}
+    lang={isDutch ? 'nl' : 'en'}
+    alternates={HOME_ALTERNATES}
+    jsonLd={[organizationSchema, websiteSchema]}
+  />
   <div
     className="min-h-screen font-sans overflow-x-clip"
     style={{ background: '#F4ECDA', color: '#122E3B' }}
@@ -71,6 +87,7 @@ const Index: React.FC = () => (
       <PricingSection />
       <EmployersBand />
       <WhyWeBuiltThis />
+      <OutdoorBand />
       <FAQ />
       <FinalCTA />
     </main>
@@ -82,6 +99,7 @@ const Index: React.FC = () => (
   </HeroPersonaProvider>
   </IntakeChatProvider>
   </IntentProvider>
-);
+  );
+};
 
 export default Index;

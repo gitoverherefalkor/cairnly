@@ -37,7 +37,7 @@ function headBlock(route) {
   const A = 'data-static-seo';
   const lines = [
     `    <meta ${A} name="description" content="${esc(description)}" />`,
-    `    <link ${A} rel="canonical" href="${url}" />`,
+    ...(route.noStaticCanonical ? [] : [`    <link ${A} rel="canonical" href="${url}" />`]),
     ...(route.alternates || []).map(
       (a) => `    <link ${A} rel="alternate" hreflang="${a.hreflang}" href="${esc(SITE_URL + a.path)}" />`,
     ),

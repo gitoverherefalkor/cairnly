@@ -1,4 +1,8 @@
 {
+  "seo": {
+    "title": "Cairnly: career path clarity. Find a career that fits.",
+    "description": "Looking for career path clarity? The Cairnly assessment matches your personality, skills and goals to careers that actually fit, with an AI career coach to talk it through."
+  },
   "hero": {
     "eyebrow": "01 · The question",
     "titleA": "Career path clarity.",
@@ -301,6 +305,12 @@
       "Like a role? Find real openings with our LinkedIn job search.",
       "Found the job? Land it with our CV strength optimizer and personal cover letter assistant."
     ]
+  },
+  "outdoorBand": {
+    "eyebrow": "Look beyond the office",
+    "title": "Your next job may not be behind a desk.",
+    "body": "You can work outdoors with a degree too, for example as an ecologist, hydrologist or construction site manager. On Buitenbanen.nl, by the maker of Cairnly, you can read what you'd do, what you'd earn and how big the switch is.",
+    "cta": "Visit Buitenbanen.nl"
   },
   "employersBand": {
     "eyebrow": "For employers",
